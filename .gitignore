@@ -1,0 +1,29 @@
+﻿
+# QCurso - Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# QCurso - Credenciais
+.env
+.env.*
+!.env.example
+
+# QCurso - Arquivos privados
+media/
+private_media/
+backups/
+logs/
+staticfiles/
+*.sqlite3
+*.log
+*.dump
+*.backup
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

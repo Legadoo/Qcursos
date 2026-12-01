@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Minha conta | QCurso{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="eyebrow">MINHA CONTA</span>
+
+    <h1>
+        Olá, {{ user.first_name|default:"estudante" }}!
+    </h1>
+
+    <div class="feature-card account-card">
+
+        <h3>Dados da conta</h3>
+
+        <p>{{ user.email }}</p>
+
+        {% if user.is_staff %}
+            <a class="button secondary" href="{% url 'admin:index' %}">
+                Administração
+            </a>
+        {% endif %}
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button class="button" type="submit">
+                Sair da conta
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

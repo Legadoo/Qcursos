@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar | QCurso{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <a class="brand" href="{% url 'home' %}">
+            <span>Q</span>Curso
+        </a>
+
+        <h1>Bem-vindo de volta.</h1>
+
+        <p>Entre para acessar sua conta.</p>
+
+        {% if form.errors %}
+            <div class="form-error" role="alert">
+                E-mail ou senha inválidos.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="id_username">E-mail</label>
+
+            <input
+                type="email"
+                name="username"
+                id="id_username"
+                autocomplete="username"
+                placeholder="seu@email.com"
+                required
+            >
+
+            <label for="id_password">Senha</label>
+
+            <input
+                type="password"
+                name="password"
+                id="id_password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                required
+            >
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button class="button full" type="submit">
+                Entrar na QCurso
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
