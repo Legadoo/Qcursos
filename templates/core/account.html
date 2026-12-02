@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Minha conta | QCurso{% endblock %}
+{% block title %}Minha conta | {{ qc_brand.name }}{% endblock %}
 
 {% block content %}
 
@@ -17,9 +17,10 @@
         <h3>Dados da conta</h3>
 
         <p>{{ user.email }}</p>
+        <a class="button secondary" href="{% url 'courses:mine' %}">Meus preparatórios</a>
 
         {% if user.is_staff %}
-            <a class="button secondary" href="{% url 'admin:index' %}">
+            <a class="button secondary" href="{% url 'management:dashboard' %}">
                 Administração
             </a>
         {% endif %}

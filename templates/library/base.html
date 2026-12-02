@@ -1,0 +1,6 @@
+{% extends 'management/base.html' %}
+{% block title %}Biblioteca de conteúdos{% endblock %}
+{% block content %}
+<div class="lib-crumb"><a href="{% url 'management:dashboard' %}">Gestão</a> / <a href="{% url 'library:index' %}">Biblioteca</a></div>
+{% block library_content %}{% endblock %}
+{% endblock %}

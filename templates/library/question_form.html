@@ -1,0 +1,5 @@
+{% extends 'library/base.html' %}
+{% block library_content %}
+<div class="mg-heading"><span class="eyebrow">{{ topic.title }}</span><h1>{% if editing %}Editar questão{% else %}Nova questão{% endif %}</h1><p>Use duas ou mais alternativas consecutivas, de A até J. Apenas uma correta. A explicação é obrigatória.</p></div>
+<section class="mg-card lib-form-card"><form method="post" class="mg-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="q-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}<div class="mg-actions"><button class="button" type="submit">Salvar questão</button><a class="button secondary" href="{% url 'library:questions' topic.pk %}">Cancelar</a></div></form></section>
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Entrar | QCurso{% endblock %}
+{% block title %}Entrar | {{ qc_brand.name }}{% endblock %}
 
 {% block content %}
 
@@ -16,6 +16,11 @@
 
         <p>Entre para acessar sua conta.</p>
 
+        {% if request.GET.sessao == 'encerrada' %}
+            <div class="form-error" role="alert">Sua sess&atilde;o foi encerrada. Pode ter ocorrido um novo login em outro dispositivo. Entre novamente para continuar.</div>
+        {% elif request.GET.sessao == 'expirada' %}
+            <div class="form-error" role="alert">Sua sess&atilde;o expirou por inatividade. Entre novamente para continuar.</div>
+        {% endif %}
         {% if form.errors %}
             <div class="form-error" role="alert">
                 E-mail ou senha inválidos.
@@ -50,10 +55,11 @@
             <input type="hidden" name="next" value="{{ next }}">
 
             <button class="button full" type="submit">
-                Entrar na QCurso
+                Entrar na {{ qc_brand.name }}
             </button>
 
         </form>
+        <p>Não possui conta? <a href="{% url 'students:signup' %}">Criar conta gratuita</a></p>
 
     </div>
 

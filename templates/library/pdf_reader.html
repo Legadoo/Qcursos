@@ -1,0 +1,15 @@
+{% extends 'library/base.html' %}
+{% load static %}
+{% block library_content %}
+<div class="mg-heading lib-heading"><div><span class="eyebrow">LEITURA ONLINE</span><h1>{{ pdf.title }}</h1><p>Material individual · Página {{ number }} de {{ total }}</p></div><a class="button secondary" href="{% url 'library:topic' pdf.topic_id %}">Voltar ao assunto</a></div>
+<section class="mg-card qc-reader">
+  <nav class="qc-reader-controls" aria-label="Navegação do material">
+    {% if previous %}<a class="button secondary" href="?pagina={{ previous }}">← Anterior</a>{% else %}<button class="button secondary" disabled>← Anterior</button>{% endif %}
+    <form method="get" class="qc-reader-jump"><label for="page-number">Página</label><input id="page-number" type="number" inputmode="numeric" name="pagina" min="1" max="{{ total }}" value="{{ number }}" required><button class="button secondary" type="submit">Ir</button></form>
+    {% if next_page %}<a class="button" href="?pagina={{ next_page }}">Próxima →</a>{% else %}<button class="button secondary" disabled>Próxima →</button>{% endif %}
+  </nav>
+  <div class="qc-reader-paper" id="qc-reader-paper"><img src="{% url 'library:pdf_page' pdf.topic_id pdf.pk number %}" alt="Página {{ number }} de {{ total }} do material {{ pdf.title }}" draggable="false"></div>
+  <script defer src="{% static 'js/pdf-reader.js' %}"></script>
+  <p class="lib-help">Material para leitura online. A página contém uma marca individual de identificação. Utilize a ampliação do navegador quando necessário.</p>
+</section>
+{% endblock %}

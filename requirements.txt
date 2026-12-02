@@ -1,4 +1,7 @@
-﻿Django>=5.2,<5.3
+Django>=5.2,<5.3
 psycopg[binary]>=3.2,<4
 python-dotenv>=1,<2
 waitress>=3,<4
+Pillow>=12,<13
+pypdf>=5,<7
+pypdfium2>=5.8,<6

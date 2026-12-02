@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import include, path
 
 from apps.core import views
 
@@ -9,6 +9,11 @@ admin.site.site_title = "QCurso Admin"
 admin.site.index_title = "Central administrativa"
 
 urlpatterns = [
+    path("", include("apps.courses.urls")),
+    path("", include("apps.students.urls")),
+    path("", include("apps.payments.urls")),
+    path("gestao/biblioteca/", include("apps.library.urls")),
+    path("gestao/", include("apps.management.urls")),
 
     path(
         "",

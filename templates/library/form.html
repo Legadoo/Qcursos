@@ -1,0 +1,5 @@
+{% extends 'library/base.html' %}
+{% block library_content %}
+<div class="mg-heading"><a class="lib-back" href="{{ back }}">← Voltar</a><h1>{{ heading }}</h1>{% if note %}<p>{{ note }}</p>{% endif %}</div>
+<section class="mg-card lib-form-card"><form method="post" enctype="multipart/form-data" class="mg-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="mg-field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="lib-help">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}<div class="mg-actions"><button class="button" type="submit">Salvar</button><a href="{{ back }}" class="button secondary">Cancelar</a></div></form></section>
+{% endblock %}

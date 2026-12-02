@@ -1,0 +1,12 @@
+{% extends 'library/base.html' %}
+{% block library_content %}
+<div class="mg-heading"><span class="eyebrow">{{ topic.title }}</span><h1>Importar questões</h1><p>Até 200 por lote. Se alguma for inválida, nenhuma será gravada. Não há deduplicação automática.</p></div><section class="mg-card lib-form-card"><h2>Formato esperado</h2><pre class="q-json">[
+  {
+    "enunciado": "Qual é a capital do Brasil?",
+    "alternativas": ["Rio de Janeiro", "Brasília", "São Paulo", "Salvador"],
+    "gabarito": "B",
+    "explicacao": "Brasília é a capital federal.",
+    "ordem": 10
+  }
+]</pre><form method="post" class="mg-form">{% csrf_token %}{{ form.as_p }}<div class="mg-actions"><button type="submit" class="button">Validar e importar</button><a class="button secondary" href="{% url 'library:questions' topic.pk %}">Cancelar</a></div></form></section>
+{% endblock %}
