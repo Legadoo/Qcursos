@@ -12,6 +12,7 @@ urlpatterns = [
     path("", include("apps.courses.urls")),
     path("", include("apps.students.urls")),
     path("", include("apps.payments.urls")),
+    path("conta/seguranca/", include("apps.security.account_urls")),
     path("gestao/biblioteca/", include("apps.library.urls")),
     path("gestao/", include("apps.management.urls")),
 

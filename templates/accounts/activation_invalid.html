@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Segurança da conta | QCurso{% endblock %}{% block content %}<section class="auth-container"><div class="auth-card"><h1>Link inválido ou expirado</h1><p>Solicite outro link de confirmação para continuar.</p><a class="button full" href="{% url 'account_security:resend' %}">Reenviar confirmação</a></div></section>{% endblock %}

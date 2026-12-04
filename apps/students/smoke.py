@@ -15,12 +15,16 @@ def run():
     suffix=uuid4().hex; User=get_user_model()
     def u(name,*args): return reverse('students:'+name,args=args)
     def c(name,*args): return reverse('courses:'+name,args=args)
-    with override_settings(ALLOWED_HOSTS=['localhost']),transaction.atomic():
+    with override_settings(ALLOWED_HOSTS=['localhost'], EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend'),transaction.atomic():
         client=Client(HTTP_HOST='localhost'); stranger=Client(HTTP_HOST='localhost')
         assert client.get(u('signup')).status_code==200
         email=f'student-{suffix}@example.com'; password='Q!'+uuid4().hex
         assert client.post(u('signup'),dict(first_name='Estudante',email=email,password1=password,password2=password)).status_code==302
-        student=User.objects.get(email=email); assert student.check_password(password) and not student.is_staff and not student.is_superuser
+        student=User.objects.get(email=email); assert not student.is_active and not student.has_usable_password()
+        from apps.security.account_views import activation_path
+        assert client.get(activation_path(student)).status_code==302
+        assert client.post(reverse('account_security:activate'), {'new_password1':password,'new_password2':password}).status_code==302
+        student.refresh_from_db(); assert student.is_active and student.check_password(password) and not student.is_staff and not student.is_superuser
         other=User.objects.create_user(email=f'other-{suffix}@example.com')
         contest=Contest.objects.create(name='Teste '+suffix)
         course=Course.objects.create(contest=contest,role='A',edition='1',title='Curso '+suffix,price=1,status='published')

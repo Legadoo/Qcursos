@@ -75,11 +75,16 @@ class SecurityMiddleware:
             return None
         match = request.resolver_match
         route = match.view_name if match else ''
-        if route not in ('login', 'admin:login', 'students:signup'):
+        if route not in ('login', 'admin:login', 'students:signup', 'account_security:reset', 'account_security:resend', 'account_security:activate', 'account_security:reset_confirm', 'account_security:change'):
             return None
         address = client_address(request)
         if route == 'students:signup':
             buckets = [(key_for('signup-ip', address), 10)]
+        elif route in ('account_security:reset', 'account_security:resend'):
+            account = str(request.POST.get('email', '')).strip().lower()[:254]
+            buckets = [(key_for('mail-ip', address), 10), (key_for('mail-account', '', account), 3)]
+        elif route.startswith('account_security:'):
+            buckets = [(key_for('account-post-ip', address), 20)]
         else:
             account = str(request.POST.get('username', '')).strip().lower()[:254]
             buckets = [(key_for('login-ip', address), 30), (key_for('login-pair', address, account), 8)]

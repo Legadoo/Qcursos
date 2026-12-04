@@ -31,17 +31,47 @@ def metrics(enrollment):
 @never_cache
 @require_http_methods(['GET','POST'])
 def signup(request):
+    from apps.security.models import PendingEmail
+    from apps.security.account_views import send_activation
     if request.user.is_authenticated: return redirect('courses:mine')
     form=SignupForm(request.POST if request.method=='POST' else None)
     if request.method=='POST' and form.is_valid():
         data=form.cleaned_data
+        email=data['email'].strip().lower()
         try:
             with transaction.atomic():
-                get_user_model().objects.create_user(email=data['email'],first_name=data['first_name'],password=data['password1'])
+                user=get_user_model().objects.create_user(email=email,first_name=data['first_name'],password=None,is_active=False)
+                PendingEmail.objects.create(user=user)
         except IntegrityError:
-            form.add_error(None,'Não foi possível cadastrar esta conta. Verifique os dados ou entre com uma conta existente.')
-        else: return redirect('login')
+            # Uniform response; never replace credentials of existing accounts.
+            pass
+        else:
+            send_activation(user)
+        return redirect('account_security:sent')
     return render(request,'students/signup.html',{'form':form})
+
+def metrics_batch(enrollments):
+    """Compute visible progress for this page only, without per-course queries."""
+    from django.db.models import F
+    enrollments=list(enrollments)
+    if not enrollments:
+        return []
+    course_ids={e.course_id for e in enrollments}
+    totals=dict(CourseTopic.objects.filter(
+        course_id__in=course_ids,topic__status=Topic.Status.PUBLISHED
+    ).order_by().values('course_id').annotate(n=Count('pk')).values_list('course_id','n'))
+    completed=dict(TopicProgress.objects.filter(
+        enrollment_id__in=[e.pk for e in enrollments],completed=True,
+        topic__status=Topic.Status.PUBLISHED,
+        topic__course_links__course_id=F('enrollment__course_id'),
+    ).order_by().values('enrollment_id').annotate(n=Count('pk')).values_list('enrollment_id','n'))
+    rows=[]
+    for e in enrollments:
+        total=totals.get(e.course_id,0)
+        done=completed.get(e.pk,0)
+        rows.append({'enrollment':e,'total':total,'done':done,
+                     'percent':round(100*done/total) if total else 0})
+    return rows
 
 @never_cache
 @login_required
@@ -49,7 +79,7 @@ def signup(request):
 def mine(request):
     qs=Enrollment.active().filter(user=request.user).select_related('course','course__contest').defer('course__cover').annotate(has_cover=Case(When(course__cover__isnull=False,then=Value(True)),default=Value(False),output_field=BooleanField()))
     page=Paginator(qs,12).get_page(request.GET.get('page'))
-    rows=[{'enrollment':e,**metrics(e)} for e in page]
+    rows=metrics_batch(page)
     recent=TopicProgress.objects.filter(enrollment__in=qs.values('pk'),topic__status=Topic.Status.PUBLISHED,topic__course_links__course_id=models_course_ref()).select_related('topic','enrollment__course').defer('enrollment__course__cover').order_by('-visited_at','-pk').first()
     return render(request,'students/mine.html',{'page_obj':page,'rows':rows,'recent':recent})
 
@@ -114,6 +144,10 @@ def next_question(practice,obj):
     return obj.questions.exclude(pk__in=practice.answers.values('question_key')).order_by('position','pk').first()
 
 
+def has_remaining_questions(practice,obj):
+    return obj.questions.exclude(pk__in=practice.answers.values('question_key')).exists()
+
+
 def signature(item):
     payload=json.dumps([item.pk,item.statement,item.alternatives,item.correct_index,item.explanation],ensure_ascii=False,separators=(',',':'))
     return salted_hmac('qcurso.student.question',payload,algorithm='sha256').hexdigest()
@@ -162,7 +196,7 @@ def answer(request,pk,topic_id,practice_id):
         a=Answer.objects.create(practice=p,question=item,question_key=item.pk,statement=item.statement,alternatives=item.alternatives,selected_index=idx,correct_index=item.correct_index,explanation=item.explanation,is_correct=idx==item.correct_index)
         TopicProgress.objects.get_or_create(enrollment=e,topic=obj)
         TopicProgress.objects.filter(enrollment=e,topic=obj).update(visited_at=timezone.now())
-        if not next_question(p,obj): p.finished_at=timezone.now(); p.save(update_fields=['finished_at'])
+        if not has_remaining_questions(p,obj): p.finished_at=timezone.now(); p.save(update_fields=['finished_at'])
     return redirect('students:result',pk=pk,topic_id=topic_id,practice_id=p.pk,answer_id=a.pk)
 
 @never_cache
@@ -171,7 +205,7 @@ def answer(request,pk,topic_id,practice_id):
 def finish(request,pk,topic_id,practice_id):
     with transaction.atomic():
         e,obj,p=scoped_practice(request,pk,topic_id,practice_id,lock=True)
-        if not p.finished_at and not next_question(p,obj):
+        if not p.finished_at and not has_remaining_questions(p,obj):
             p.finished_at=timezone.now(); p.save(update_fields=['finished_at'])
     return redirect('students:practice',pk=pk,topic_id=topic_id,practice_id=p.pk)
 
@@ -188,7 +222,7 @@ def result(request,pk,topic_id,practice_id,answer_id):
 @require_GET
 def history(request,pk):
     e=enrollment_for(request.user,pk)
-    qs=Answer.objects.filter(practice__enrollment=e,practice__topic_id__in=allowed_links(e).values('topic_id')).select_related('practice__topic','practice')
+    qs=Answer.objects.filter(practice__enrollment=e,practice__topic_id__in=allowed_links(e).values('topic_id')).select_related('practice__topic','practice').defer('alternatives','explanation','selected_index','correct_index')
     errors=request.GET.get('erros')=='1'
     if errors: qs=qs.filter(is_correct=False)
     page=Paginator(qs,20).get_page(request.GET.get('page'))

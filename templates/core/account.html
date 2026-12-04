@@ -17,6 +17,7 @@
         <h3>Dados da conta</h3>
 
         <p>{{ user.email }}</p>
+        <a class="button secondary" href="{% url 'account_security:change' %}">Alterar senha</a>
         <a class="button secondary" href="{% url 'courses:mine' %}">Meus preparatórios</a>
 
         {% if user.is_staff %}

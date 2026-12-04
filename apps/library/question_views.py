@@ -55,6 +55,8 @@ def question_import(request, pk):
             objects=form.cleaned_data['payload']
             # Todos os objetos foram validados antes da gravação; lote atômico.
             Question.objects.bulk_create(objects,batch_size=50)
+            from apps.security.audit import record
+            record('questions.imported', target='library.topic', target_id=topic.pk, details={'count':len(objects)})
             messages.success(request,f'{len(objects)} questões importadas.')
             return redirect('library:questions',pk=pk)
     return render(request,'library/question_import.html',{'topic':topic,'form':form})

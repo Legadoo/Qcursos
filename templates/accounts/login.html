@@ -59,6 +59,8 @@
             </button>
 
         </form>
+        <p><a href="{% url 'account_security:reset' %}">Esqueci minha senha</a></p>
+        <p><a href="{% url 'account_security:resend' %}">Reenviar confirmação de e-mail</a></p>
         <p>Não possui conta? <a href="{% url 'students:signup' %}">Criar conta gratuita</a></p>
 
     </div>

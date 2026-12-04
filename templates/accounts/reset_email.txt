@@ -1,0 +1,3 @@
+Para redefinir sua senha na QCurso, acesse:
+{{ protocol }}://{{ domain }}{% url 'account_security:reset_confirm' uidb64=uid token=token %}
+O link vale por uma hora. Se você não solicitou a recuperação, ignore esta mensagem.

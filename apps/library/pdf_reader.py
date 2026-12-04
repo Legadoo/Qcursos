@@ -2,7 +2,7 @@
 import math
 from contextlib import contextmanager
 from io import BytesIO
-from threading import Lock
+from threading import Lock, BoundedSemaphore
 
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFont
@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 MAX_SOURCE = 20 * 1024 * 1024
 MAX_SIDE = 2000
 PDFIUM_LOCK = Lock()  # PDFium is not thread-safe, even across documents.
+RENDER_SLOTS = BoundedSemaphore(1)  # Bound full render + JPEG memory per process.
 
 class ReaderError(Exception):
     pass
@@ -45,18 +46,27 @@ def watermark(image, account_id):
     w, h = image.size
     size = max(12, min(30, w // 46))
     font = ImageFont.load_default(size=size)
-    overlay = Image.new('RGBA', image.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
+    # Blend directly on the RGB page instead of allocating several full-page RGBA images.
+    if image.mode != 'RGB':
+        image = image.convert('RGB')
+    draw = ImageDraw.Draw(image, 'RGBA')
     for y in range(max(10, h // 8), h, max(60, h // 4)):
         draw.text((w // 2, y), label, font=font, anchor='mm', fill=(125, 28, 40, 78), stroke_width=0)
-    marked = Image.alpha_composite(image.convert('RGBA'), overlay).convert('RGB')
-    # Put the stronger footer outside the original page to preserve its content.
     result = Image.new('RGB', (w, h + size*2), 'white')
-    result.paste(marked, (0, 0))
+    result.paste(image, (0, 0))
     ImageDraw.Draw(result).text((w//2, h+size), label, font=font, anchor='mm', fill=(110,30,40))
     return result
 
 def render_page(field, number, account_id):
+    if not RENDER_SLOTS.acquire(timeout=5):
+        raise ReaderBusy
+    try:
+        return _render_page(field, number, account_id)
+    finally:
+        RENDER_SLOTS.release()
+
+
+def _render_page(field, number, account_id):
     with document(field) as doc:
         if not 1 <= number <= len(doc):
             raise IndexError('Page outside document')

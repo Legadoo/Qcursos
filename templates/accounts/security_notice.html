@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Segurança da conta | QCurso{% endblock %}{% block content %}<section class="auth-container"><div class="auth-card"><h1>{{ heading }}</h1><p>{{ description }}</p><a class="button full" href="{% url 'login' %}">Entrar na QCurso</a><p><a href="{% url 'account_security:resend' %}">Reenviar confirmação</a></p></div></section>{% endblock %}
