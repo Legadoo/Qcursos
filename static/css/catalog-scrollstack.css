@@ -1,0 +1,30 @@
+/* QCurso 13A: catalog only. Original grid is the fallback. */
+.qc-scroll-catalog { --qc-stack-top: calc(var(--header-height, 70px) + 16px); }
+.qc-stack-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:18px 0 8px; }
+.qc-stack-toolbar[hidden] { display:none; }
+.qc-stack-toolbar p { margin:0; color:var(--muted); font-size:.875rem; }
+.qc-stack-toggle { min-height:44px; }
+.qc-scroll-catalog.qc-stack-on .qc-course-grid { display:flex; flex-direction:column; align-items:stretch; gap:clamp(30px, 8vh, 100px); max-width:1000px; margin:24px auto 32px; padding-bottom:clamp(90px, 18vh, 200px); isolation:isolate; }
+.qc-scroll-catalog.qc-stack-on .qc-course-card { position:sticky; top:var(--qc-pin, var(--qc-stack-top)); z-index:var(--qc-z,1); overflow:visible; border:0; border-radius:20px; background:transparent; }
+.qc-scroll-catalog.qc-stack-on .qc-course-card > a { display:grid; grid-template-columns:minmax(0, 43%) minmax(0, 1fr); align-items:stretch; position:relative; overflow:hidden; height:auto; border:1px solid var(--border); border-top:4px solid var(--course-accent); border-radius:20px; background:var(--surface); box-shadow:0 -10px 35px -20px #0008,0 18px 40px -26px #0009; transform-origin:50% 0; transform:scale(var(--qc-scale,1)); }
+.qc-scroll-catalog.qc-stack-on .qc-course-card > a::after { content:""; position:absolute; inset:0; border-radius:inherit; background:#000; opacity:var(--qc-dim,0); pointer-events:none; }
+.qc-scroll-catalog.qc-stack-on .qc-course-cover { aspect-ratio:auto; min-height:220px; position:relative; }
+.qc-scroll-catalog.qc-stack-on .qc-course-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.qc-scroll-catalog.qc-stack-on .qc-course-copy { padding:clamp(20px,3vw,38px); align-self:center; }
+.qc-scroll-catalog.qc-stack-on .qc-course-copy h3 { font-size:clamp(1.3rem,2.5vw,2rem); line-height:1.15; margin:8px 0 10px; }
+.qc-scroll-catalog.qc-stack-on .qc-course-copy small { color:var(--muted); }
+.qc-scroll-catalog.qc-stack-on .qc-course-copy strong { display:inline-block; margin-top:8px; font-size:1.25rem; }
+.qc-scroll-catalog.qc-stack-on .qc-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:9px; background:var(--primary); color:white; }
+.qc-scroll-catalog .qc-course-card a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media(max-width:600px) {
+ .qc-scroll-catalog.qc-stack-on .qc-course-grid { gap:42px; }
+ .qc-scroll-catalog.qc-stack-on .qc-course-card > a { grid-template-columns:1fr; border-radius:16px; }
+ .qc-scroll-catalog.qc-stack-on .qc-course-cover { min-height:0; height:clamp(110px,22vh,165px); }
+ .qc-scroll-catalog.qc-stack-on .qc-course-copy { padding:16px; }
+ .qc-scroll-catalog.qc-stack-on .qc-course-copy h3 { font-size:1.35rem; }
+}
+@media(prefers-reduced-motion:reduce), print {
+ .qc-scroll-catalog.qc-stack-on .qc-course-card { position:static; }
+ .qc-scroll-catalog.qc-stack-on .qc-course-card > a { transform:none; }
+ .qc-scroll-catalog.qc-stack-on .qc-course-card > a::after { opacity:0; }
+}

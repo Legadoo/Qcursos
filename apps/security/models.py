@@ -5,6 +5,7 @@ class ActiveLogin(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='active_login')
     token_digest = models.CharField(max_length=64)
     issued_at = models.DateTimeField()
+    last_seen_at = models.DateTimeField(null=True, blank=True)
 
 class AttemptWindow(models.Model):
     key = models.CharField(max_length=64)
@@ -18,6 +19,8 @@ class PendingEmail(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='pending_email')
     created_at = models.DateTimeField(auto_now_add=True)
     verified_at = models.DateTimeField(null=True, blank=True)
+    manual_released_at = models.DateTimeField(null=True, blank=True)
+    admin_blocked_at = models.DateTimeField(null=True, blank=True)
 
 # QCurso - 12C audit events
 class AuditEvent(models.Model):

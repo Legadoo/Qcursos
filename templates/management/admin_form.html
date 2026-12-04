@@ -1,0 +1,13 @@
+{% extends 'management/base.html' %}
+{% block title %}Administradores{% endblock %}
+{% load static %}{% block users_head %}<link rel="stylesheet" href="{% static 'css/users-workspace.css' %}">{% endblock %}{% block content %}
+<div class="qc-users-ui qc-admin-form">
+<div class="mg-heading qc-users-heading"><span class="eyebrow">GERENCIAMENTO · USUÁRIOS</span>
+<h1>{% if operation == 'create' %}Novo administrador{% elif operation == 'promote' %}Promover aluno{% else %}Permissões administrativas{% endif %}</h1>
+{% if target %}<p>{{ target.get_full_name|default:target.email }} · {{ target.email }}</p>{% endif %}
+<p>Conceda somente os acessos necessários. Superadministrador e admin técnico não são delegáveis por este painel.</p></div>
+<section class="mg-card qc-form-card"><form method="post" class="mg-form">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="mg-field">{% if field.name == 'permissions' %}<fieldset class="qc-permission-set"><legend><strong>{{ field.label }}</strong></legend><div class="qc-permission-grid">{% for choice in field %}<div class="qc-permission-choice">{{ choice }}</div>{% endfor %}</div>{{ field.errors }}</fieldset>{% else %}{{ field.label_tag }}{{ field }}{{ field.errors }}{% endif %}</div>{% endfor %}
+{% if operation == 'create' %}<p class="mg-note">O novo administrador receberá um link de confirmação e definição de senha. Não informe senhas pelo painel.</p>{% elif operation == 'promote' %}<p class="mg-note">As matrículas serão preservadas. A sessão atual do aluno será encerrada.</p>{% else %}<p class="mg-note">A sessão atual será encerrada após a alteração. Contas com grupos ou permissões técnicas devem ser gerenciadas pelo superadmin no admin técnico.</p>{% endif %}
+<div class="mg-actions qc-form-actions"><button class="button" type="submit">{% if operation == 'create' %}Cadastrar administrador{% elif operation == 'promote' %}Confirmar promoção{% else %}Salvar permissões{% endif %}</button><a class="button secondary" href="{% url 'management:users' %}">Cancelar</a></div></form></section></div>
+{% endblock %}

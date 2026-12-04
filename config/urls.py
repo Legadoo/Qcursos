@@ -8,6 +8,10 @@ admin.site.site_header = "QCurso"
 admin.site.site_title = "QCurso Admin"
 admin.site.index_title = "Central administrativa"
 
+# QCURSO 13F1: technical admin restriction
+from apps.management.technical_admin import restrict_technical_admin
+restrict_technical_admin(admin.site)
+
 urlpatterns = [
     path("", include("apps.courses.urls")),
     path("", include("apps.students.urls")),
@@ -49,3 +53,14 @@ urlpatterns = [
     ),
 
 ]
+# QCurso 13E - private admin badge photo
+from django.urls import path as _badge_path
+from apps.management import admin_badge as _admin_badge
+urlpatterns += [
+    _badge_path('conta/cracha/foto/', _admin_badge.badge_photo, name='qcurso_admin_badge_photo'),
+    _badge_path('conta/cracha/atualizar/', _admin_badge.badge_upload, name='qcurso_admin_badge_upload'),
+]
+
+# QCurso 13F5 - authenticated presence
+from apps.security.presence import heartbeat as _qcurso_heartbeat
+urlpatterns += [path('conta/presenca/', _qcurso_heartbeat, name='qcurso_presence')]

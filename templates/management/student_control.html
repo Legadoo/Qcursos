@@ -1,0 +1,11 @@
+{% extends 'management/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% load static %}{% block users_head %}<link rel="stylesheet" href="{% static 'css/users-workspace.css' %}">{% endblock %}{% block content %}
+<div class="qc-users-ui qc-student-control">
+<div class="mg-heading qc-users-heading"><span class="eyebrow">USUÁRIOS / SEGURANÇA</span><h1>{{ heading }}</h1><p>{{ student.get_full_name|default:'Aluno' }} · {{ student.email }}</p></div>
+<section class="mg-card qc-form-card">
+{% if available %}
+{% if operation == 'liberar' %}<p>Use somente após verificar a identidade e a autorização do aluno. Defina uma senha forte e entregue-a por canal seguro. O e-mail continuará não confirmado e a conta não poderá ser promovida por esta liberação.</p>{% elif operation == 'senha' %}<p>Defina uma nova senha forte e entregue-a por canal seguro. A senha atual não é exibida. Sessões anteriores serão invalidadas.</p>{% elif operation == 'bloquear' %}<p>O aluno perderá acesso ao entrar ou na próxima requisição. As matrículas permanecem cadastradas e seus prazos continuam correndo.</p>{% else %}<p>Uma conta com senha utilizável voltará a ficar ativa. Se não houver senha, será solicitada nova confirmação e a conta continuará pendente. Matrículas não serão alteradas.</p>{% endif %}
+<form method="post" class="mg-form" autocomplete="off">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="mg-field">{{ field.label_tag }}{{ field }}{{ field.help_text }}{{ field.errors }}</div>{% endfor %}<div class="mg-actions qc-form-actions"><button class="button{% if operation == 'bloquear' %} qc-danger-submit{% endif %}" type="submit">{{ heading }}</button><a class="button secondary" href="{% url 'management:users' %}">Cancelar</a></div></form>
+{% else %}<p>Esta operação não está disponível para a situação atual da conta.</p><a class="button secondary" href="{% url 'management:users' %}">Voltar</a>{% endif %}</section></div>
+{% endblock %}

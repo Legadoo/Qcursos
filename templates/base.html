@@ -16,8 +16,10 @@
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/mobile.css' %}">
     <script defer src="{% static 'js/mobile.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/global-particles.css' %}">
 </head>
 <body>
+<canvas id="qc-global-particles" aria-hidden="true"></canvas>
 <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
 <header class="header">
     <a class="brand brand-lockup" href="{% url 'home' %}" aria-label="{{ qc_brand.name }} — início">
@@ -65,5 +67,7 @@
 <main class="main-content" id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
 <footer class="footer">{{ qc_brand.name }} — Plataforma de preparação para concursos.</footer>
 {% block extra_scripts %}{% endblock %}
+<script defer src="{% static 'js/global-particles.js' %}"></script>
+{% if user.is_authenticated %}<form id="qc-presence-form" method="post" action="{% url 'qcurso_presence' %}" hidden aria-hidden="true">{% csrf_token %}</form><script defer src="{% static 'js/account-presence.js' %}"></script>{% endif %}
 </body>
 </html>

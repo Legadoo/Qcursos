@@ -1,0 +1,39 @@
+{% load static %}
+<section class="qc-admin-id" aria-label="Crachá administrativo QCurso">
+  <div class="qc-lanyard-stage" data-qc-lanyard>
+    <div class="qc-lanyard-mount" aria-hidden="true"><span></span><span></span></div>
+    <div class="qc-lanyard-swing">
+      <div class="qc-lanyard-band" aria-hidden="true"><span>QCurso · QCurso</span></div>
+      <div class="qc-lanyard-clasp" aria-hidden="true"></div>
+      <button class="qc-lanyard-card" type="button" data-qc-flip aria-label="Virar crachá" aria-pressed="false">
+        <span class="qc-lanyard-inner">
+          <span class="qc-lanyard-face qc-lanyard-front">
+            <span class="qc-lanyard-slot" aria-hidden="true"></span>
+            <span class="qc-lanyard-brand"><img src="{% if qc_brand.has_logo %}{% url 'management:logo' %}{% else %}{% static 'images/qcurso-mark.svg' %}{% endif %}" alt=""><span>QCurso<b>.</b></span></span>
+            <span class="qc-lanyard-photo"><img src="{% url 'qcurso_admin_badge_photo' %}" alt="Foto do administrador"></span>
+            <span class="qc-lanyard-role">ADMINISTRADOR</span>
+            <strong class="qc-lanyard-name">{{ user.get_full_name|default:user.get_username }}</strong>
+            <span class="qc-lanyard-caption">Equipe QCurso</span>
+            <span class="qc-lanyard-bottom">ACESSO ADMINISTRATIVO</span>
+          </span>
+          <span class="qc-lanyard-face qc-lanyard-back" aria-hidden="true">
+            <span class="qc-lanyard-slot"></span>
+            <span class="qc-lanyard-brand"><img src="{% if qc_brand.has_logo %}{% url 'management:logo' %}{% else %}{% static 'images/qcurso-mark.svg' %}{% endif %}" alt=""><span>QCurso<b>.</b></span></span>
+            <span class="qc-lanyard-role">EQUIPE ADMINISTRATIVA</span>
+            <strong class="qc-lanyard-name">{{ user.get_full_name|default:user.get_username }}</strong>
+            <span class="qc-lanyard-caption">{{ user.email }}</span>
+            <span class="qc-lanyard-bottom">IDENTIFICAÇÃO INTERNA · SEM VALOR DE CREDENCIAL</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class="qc-lanyard-hint">Clique para virar o crachá. Arraste para balançar.</p>
+  <form class="qc-lanyard-upload" action="{% url 'qcurso_admin_badge_upload' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="qc-admin-photo">Foto do crachá</label>
+    <input id="qc-admin-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
+    <small>JPG, PNG ou WebP · até 5 MB</small>
+    <button type="submit" class="button secondary">Atualizar foto</button>
+  </form>
+</section>

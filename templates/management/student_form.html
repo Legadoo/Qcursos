@@ -1,0 +1,11 @@
+{% extends 'management/base.html' %}
+{% block title %}{% if creating %}Novo aluno{% else %}Editar aluno{% endif %}{% endblock %}
+{% load static %}{% block users_head %}<link rel="stylesheet" href="{% static 'css/users-workspace.css' %}">{% endblock %}{% block content %}
+<div class="qc-users-ui qc-student-form">
+<div class="mg-heading qc-users-heading"><span class="eyebrow">GERENCIAMENTO / USUÁRIOS</span><h1>{% if creating %}Novo aluno{% else %}Editar aluno{% endif %}</h1><p>{% if creating %}O aluno recebe um link para confirmar o e-mail e escolher a própria senha.{% else %}Edite somente os dados cadastrais. As matrículas permanecem no mesmo cadastro.{% endif %}</p></div>
+<section class="mg-card qc-form-card">
+<form method="post" class="mg-form">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="mg-field">{% if field.name == 'confirm_email_change' %}<p class="mg-note">Ao trocar o e-mail, a senha anterior e as sessões são invalidadas. O aluno confirma o novo endereço e escolhe outra senha. Se houver bloqueio administrativo, ele permanece.</p><label class="mg-check">{{ field }} {{ field.label }}</label>{% else %}{{ field.label_tag }}{{ field }}{% endif %}{{ field.errors }}</div>{% endfor %}
+<div class="mg-actions qc-form-actions"><button type="submit" class="button">{% if creating %}Cadastrar aluno{% else %}Salvar alterações{% endif %}</button><a class="button secondary" href="{% url 'management:users' %}">Cancelar</a></div>
+</form></section></div>
+{% endblock %}

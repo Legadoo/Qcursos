@@ -1,5 +1,5 @@
 import secrets
-from django.contrib.auth.signals import user_logged_in
+from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.dispatch import receiver
 from django.db import transaction
 from django.utils import timezone
@@ -26,8 +26,18 @@ def register_login(sender, request, user, **kwargs):
     with transaction.atomic():
         sender._default_manager.select_for_update().get(pk=user.pk)
         ActiveLogin.objects.update_or_create(user_id=user.pk, defaults={
-            'token_digest': digest(token), 'issued_at': now,
+            'token_digest': digest(token), 'issued_at': now, 'last_seen_at': now,
         })
     request.session[TOKEN] = token
     request.session[TOUCH] = int(now.timestamp())
     request.session.set_expiry(IDLE_SECONDS)
+
+
+@receiver(user_logged_out, dispatch_uid='qcurso.security.presence_logout.v1')
+def clear_presence(sender, request, user, **kwargs):
+    if user is None or request is None or not hasattr(request, 'session'):
+        return
+    token = request.session.get(TOKEN)
+    if isinstance(token, str):
+        # Never remove a newer login when an old browser is logged out.
+        ActiveLogin.objects.filter(user_id=user.pk, token_digest=digest(token)).delete()

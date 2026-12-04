@@ -1,0 +1,17 @@
+/* QCurso 13B: scoped to the content below the original hero. */
+.qc-home-method .feature-grid{gap:clamp(12px,2vw,24px)}
+.qc-home-method .feature-card{min-width:0; padding:clamp(20px,3vw,32px); border-radius:18px; display:flex; flex-direction:column; align-items:flex-start; gap:10px;}
+.qc-home-method .feature-card h3{margin:0;font-size:clamp(1.25rem,2vw,1.55rem)}
+.qc-home-method .feature-card p{margin:0;color:var(--muted);line-height:1.65;}
+.qc-home-method .qc-method-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--border);border-radius:12px;color:var(--text);background:var(--background);margin-bottom:8px;}
+.qc-home-method .qc-method-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.qc-home-method .feature-number{font-size:.75rem;letter-spacing:.06em}
+.qc-home-recent .qc-recent-description{color:var(--muted);margin:8px 0 0;line-height:1.55}
+.qc-home-recent .qc-recent-all{display:flex;justify-content:center;margin:22px 0 0;}
+.qc-home-account{margin-top:clamp(36px,6vw,72px);margin-bottom:clamp(24px,4vw,48px);}
+.qc-home-account .qc-account-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(24px,5vw,54px);border:1px solid var(--border);border-radius:22px;background:var(--surface);border-top:3px solid var(--primary);}
+.qc-home-account h2{font-size:clamp(1.65rem,3vw,2.65rem);margin:10px 0;line-height:1.12;}
+.qc-home-account p{color:var(--muted);margin:0;line-height:1.65;max-width:56ch;}
+.qc-home-account .button{min-height:44px;white-space:normal;text-align:center;}
+@media(max-width:700px){.qc-home-account .qc-account-panel{grid-template-columns:1fr}.qc-home-account .button{justify-self:start;max-width:100%}.qc-home-method .feature-grid{grid-template-columns:1fr}}
+/* Content remains visible if JavaScript is unavailable. Animation only begins on entry. */

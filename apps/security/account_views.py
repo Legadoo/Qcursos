@@ -62,7 +62,7 @@ def pending_user(uid):
             return None
     except (ValueError, TypeError, OverflowError, UnicodeError):
         return None
-    return get_user_model().objects.filter(pk=pk, is_active=False, is_staff=False, is_superuser=False, pending_email__isnull=False, pending_email__verified_at__isnull=True).first()
+    return get_user_model().objects.filter(pk=pk, is_active=False, is_superuser=False, password__startswith="!", pending_email__isnull=False, pending_email__verified_at__isnull=True, pending_email__admin_blocked_at__isnull=True).first()
 
 
 def protected_response(response, form_page=False):
@@ -75,7 +75,7 @@ def protected_response(response, form_page=False):
 def resend(request):
     form = EmailForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
-        user = get_user_model().objects.filter(email=form.cleaned_data['email'].strip().lower(), is_active=False, is_staff=False, is_superuser=False, pending_email__isnull=False, pending_email__verified_at__isnull=True).first()
+        user = get_user_model().objects.filter(email=form.cleaned_data['email'].strip().lower(), is_active=False, is_superuser=False, password__startswith="!", pending_email__isnull=False, pending_email__verified_at__isnull=True, pending_email__admin_blocked_at__isnull=True).first()
         if user:
             send_activation(user)
         return redirect('account_security:sent')
@@ -105,7 +105,7 @@ def activate(request):
     if request.method=='POST' and form.is_valid():
         with transaction.atomic():
             locked = get_user_model().objects.select_for_update().get(pk=user.pk)
-            if locked.is_active or locked.is_staff or locked.is_superuser or not PendingEmail.objects.filter(user=locked, verified_at__isnull=True).exists() or not activation_token.check_token(locked,pair[1]):
+            if locked.is_active or locked.is_superuser or locked.has_usable_password() or not PendingEmail.objects.filter(user=locked, verified_at__isnull=True, admin_blocked_at__isnull=True).exists() or not activation_token.check_token(locked,pair[1]):
                 request.session.pop(SESSION_KEY,None)
                 return protected_response(render(request,'accounts/activation_invalid.html'))
             locked.set_password(form.cleaned_data['new_password1'])
@@ -143,8 +143,18 @@ class ResetConfirm(auth_views.PasswordResetConfirmView):
     template_name='accounts/reset_confirm.html'
     success_url=reverse_lazy('account_security:reset_complete')
     post_reset_login=False
+    def get_user(self, uidb64):
+        user = super().get_user(uidb64)
+        if user is not None and self.request.method == 'POST':
+            user = get_user_model().objects.select_for_update().filter(pk=user.pk).first()
+        return user if user is not None and user.is_active else None
+
     def dispatch(self,request,*args,**kwargs):
-        response = super().dispatch(request,*args,**kwargs)
+        if request.method == 'POST':
+            with transaction.atomic():
+                response = super().dispatch(request,*args,**kwargs)
+        else:
+            response = super().dispatch(request,*args,**kwargs)
         return protected_response(
             response,
             form_page=(
