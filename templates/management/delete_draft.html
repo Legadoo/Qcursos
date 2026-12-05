@@ -1,0 +1,12 @@
+{% extends 'management/base.html' %}
+{% block title %}Excluir {{ label }}{% endblock %}
+{% block content %}
+<div class="mg-heading"><span class="eyebrow">GERENCIAMENTO</span><h1>Excluir {{ label }}</h1><p>{{ object_name }}</p></div>
+<section class="mg-card" style="max-width:760px;border-left:4px solid #c93647;overflow-wrap:anywhere">
+<h2>Exclusão definitiva</h2><p>{{ note }}</p>
+{% if request.user.is_superuser %}<p><a class="button secondary" href="?force=1">Exclusao completa (superadmin)</a></p>{% endif %}
+{% if reason %}<p role="alert"><strong>Exclusão não realizada.</strong> {{ reason }}</p><a class="button secondary" href="{{ back }}">Voltar</a>
+{% else %}<p>Esta operação não pode ser desfeita pelo painel. Confira o nome acima antes de continuar.</p>
+<form method="post" class="mg-form">{% csrf_token %}<div class="mg-actions"><a class="button secondary" href="{{ back }}">Cancelar</a><button type="submit" class="button" name="confirm" value="yes">Confirmar exclusão</button></div></form>{% endif %}
+</section>
+{% endblock %}

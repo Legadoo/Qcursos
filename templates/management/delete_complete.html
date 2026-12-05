@@ -1,0 +1,18 @@
+{% extends 'management/base.html' %}
+{% block title %}Exclusão completa{% endblock %}
+{% block content %}
+<div class="mg-heading"><span class="eyebrow">SUPERADMIN · OPERAÇÃO DESTRUTIVA</span><h1>Excluir {{ label }} e registros vinculados</h1><p>{{ object_name }}</p></div>
+<section class="mg-card" style="max-width:800px;border-left:4px solid #c93647;overflow-wrap:anywhere">
+<h2>Exclusão definitiva</h2><p>Os seguintes registros serão removidos do banco. Contas de usuários, conteúdos não selecionados e auditoria serão preservados.</p>
+<ul>{% for title,count in rows %}<li>{{ title }}: <strong>{{ count }}</strong></li>{% endfor %}</ul>
+{% if affected %}<p>Outros preparatórios perderão vínculos de conteúdo: {{ affected }}. Destes, {{ emptied }} voltarão ao rascunho por ficarem sem assuntos. Matrículas e pedidos desses outros preparatórios não serão excluídos.</p>{% endif %}
+{% if live %}<p role="alert"><strong>Atenção: {{ live }} pedido(s) de produção.</strong> Excluir registros locais não cancela cobranças, não estorna valores e pode impedir reconciliações posteriores. Confira os pagamentos e preserve os comprovantes antes de prosseguir.</p>{% endif %}
+<p>Os arquivos PDF privados físicos e os backups não serão apagados. Faça um backup recente do banco antes de continuar.</p>
+{% if reason %}<p role="alert"><strong>{{ reason }}</strong></p>{% endif %}
+<form method="post" class="mg-form" autocomplete="off">{% csrf_token %}
+<input type="hidden" name="force" value="yes"><input type="hidden" name="preview" value="{{ preview }}">
+<label for="force-confirm">Digite EXCLUIR</label><input id="force-confirm" name="confirmation" required pattern="EXCLUIR" autocomplete="off">
+<label for="force-password">Confirme sua senha atual</label><input id="force-password" name="password" type="password" required autocomplete="current-password">
+<label><input type="checkbox" name="backup" value="yes" required> Confirmei o backup recente e compreendo que a exclusão é definitiva.</label>
+<div class="mg-actions"><a class="button secondary" href="{{ back }}">Cancelar</a><button class="button" type="submit">Excluir definitivamente</button></div></form>
+</section>{% endblock %}

@@ -22,3 +22,10 @@ urlpatterns = [
     path('assuntos/<int:pk>/<str:kind>/<int:resource_id>/editar/', views.resource_edit, name='resource_edit'),
     path('assuntos/<int:pk>/<str:kind>/<int:resource_id>/remover/', views.resource_delete, name='resource_delete'),
 ]
+
+# QCURSO 13G1
+from apps.management import draft_deletion as _draft_deletion
+urlpatterns += [
+    path('assuntos/<int:pk>/excluir/', _draft_deletion.topic_delete, name='topic_delete'),
+    path('disciplinas/<int:pk>/excluir/', _draft_deletion.subject_delete, name='subject_delete'),
+]

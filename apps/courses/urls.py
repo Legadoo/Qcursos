@@ -24,3 +24,10 @@ urlpatterns=[
  path('meus-cursos/<int:pk>/assuntos/<int:topic_id>/pdf/<int:resource_id>/',views.reader,name='reader'),
  path('meus-cursos/<int:pk>/assuntos/<int:topic_id>/pdf/<int:resource_id>/pagina/<int:number>/',views.pdf_page,name='pdf_page'),
 ]
+
+# QCURSO 13G1
+from apps.management import draft_deletion as _draft_deletion
+urlpatterns += [
+    path('gestao/concursos/<int:pk>/excluir/', _draft_deletion.course_delete, name='course_delete'),
+    path('gestao/concursos/orgaos/<int:pk>/excluir/', _draft_deletion.contest_delete, name='contest_delete'),
+]
