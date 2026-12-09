@@ -1,0 +1,74 @@
+/* QCurso Editorial / 04 / student workspace, scoped to the two active study pages. */
+body.qc-student-editorial{--qs-blue:#244cbb;--qs-paper:#f4f0e6;--qs-ink:#192a43;--qs-amber:#f0b95c;--qs-rule:#c9c7bb}
+.qc-student-editorial .main-content{padding:clamp(20px,3.2vw,48px)}
+.qc-student-editorial .navigation a{border-radius:3px}
+.qc-student-editorial .navigation a[aria-current]{box-shadow:inset 3px 0 var(--accent)}
+.qc-student-editorial .qs-masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:0 0 14px;border-bottom:1px solid var(--border);margin-bottom:24px;font-size:11px;font-weight:650;letter-spacing:.1em;color:var(--muted)}
+.qc-student-editorial .qs-masthead a:hover{text-decoration:underline}
+.qs-welcome{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--border);min-width:0}
+.qs-welcome-copy{padding:clamp(24px,4vw,56px);background:var(--qs-paper);color:var(--qs-ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.qc-student-editorial .qs-welcome-copy .qc-mini-eyebrow{color:var(--qs-blue);overflow-wrap:anywhere}
+.qc-student-editorial .qs-welcome-copy h1{font-size:clamp(40px,5vw,78px);margin:0 0 18px;line-height:1.03}
+.qs-welcome-copy h1 em{color:var(--qs-blue);font-weight:400}
+.qs-welcome-copy p{color:#46556a;max-width:52ch;margin-bottom:24px;overflow-wrap:anywhere}
+.qc-student-editorial .qs-welcome-copy .button{background:var(--qs-blue);color:white}
+.qc-student-editorial .qs-welcome-copy .button:hover{background:#183991}
+.qs-index{background:var(--qs-blue);color:var(--qs-paper);padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.qs-index-label{font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:20px;display:block}
+.qs-index a{display:grid;grid-template-columns:2ch minmax(0,1fr) 1.5ch;gap:12px;align-items:center;min-height:52px;padding:13px 0;border-top:1px solid #ffffff66;font-size:14px;line-height:1.4;transition:padding .2s ease}
+.qs-index a small{color:var(--qs-amber);font-family:monospace;font-size:12px}
+.qs-index a:hover{padding-inline-start:5px;text-decoration:underline;text-underline-offset:4px}
+.qs-index a:focus-visible{outline-color:var(--qs-amber)}
+.qs-section{margin:clamp(36px,5vw,72px) 0 0;min-width:0;scroll-margin-top:20px}
+.qs-section-title{min-width:0}
+.qc-student-editorial .qs-section-title .qc-mini-eyebrow{margin-bottom:8px}
+.qc-student-editorial .qs-section-title h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(29px,3.5vw,50px);letter-spacing:-.045em;line-height:1.08;margin:0 0 12px;overflow-wrap:anywhere}
+.qs-section-title p{color:var(--muted);margin:0 0 20px}
+.qs-resume-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:22px;align-items:center;border-block:1px solid var(--border);padding:20px 0;margin-top:20px}
+.qs-bookmark{aspect-ratio:1;display:grid;place-items:center;background:var(--qs-amber);color:var(--qs-ink)}
+.qs-bookmark svg{width:45px;height:45px}
+.qc-student-editorial .qs-resume-copy .qc-mini-eyebrow{margin-bottom:5px;overflow-wrap:anywhere}
+.qs-resume-copy h3{font-family:Georgia,serif;font-size:clamp(21px,2.5vw,32px);font-weight:400;line-height:1.15;margin:0 0 8px;overflow-wrap:anywhere}
+.qs-resume-copy p{font-size:13px;color:var(--muted);margin:0}
+.qs-rail-head{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:20px}
+.qc-student-editorial .qc-rail-arrow{border-radius:3px}
+.qc-student-editorial .qs-course-rail{padding:5px 4px 18px;gap:20px;scroll-padding-inline:4px;align-items:stretch}
+.qc-student-editorial .qs-course-card{flex:0 0 clamp(260px,29vw,340px);min-width:0;max-width:100%;border-top:3px solid var(--course-accent);border-radius:0}
+.qc-student-editorial .qs-course-cover{aspect-ratio:16/10;min-height:0}
+.qc-student-editorial .qs-book-cover{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:left;gap:8px;padding:18px 20px;background:var(--qs-blue);color:var(--qs-paper);overflow:hidden}
+.qs-book-cover small{font-size:10px;letter-spacing:.12em;border-bottom:1px solid #ffffff66;padding-bottom:8px}
+.qs-book-cover strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,2.5vw,29px);line-height:1.05;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.qc-student-editorial .qs-book-cover span{font:650 10px/1.2 system-ui,sans-serif;padding:8px 0 0;text-shadow:none;border-top:1px solid #ffffff66;display:flex;justify-content:space-between;align-items:center;gap:5px}
+.qs-book-cover b{color:var(--qs-amber)}
+.qc-student-editorial .qs-course-card .qc-course-copy{padding:20px;gap:0}
+.qc-student-editorial .qs-course-card h3{margin:0 0 5px;font-size:clamp(23px,2.2vw,30px)}
+.qs-progress-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:20px;font-size:13px;color:var(--muted)}
+.qs-progress-head strong{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.qs-course-card progress,.qs-progress-panel progress{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:0;overflow:hidden;margin:10px 0 8px;background:var(--surface-raised);color:var(--accent);accent-color:var(--accent)}
+.qs-course-card progress::-webkit-progress-bar{background:var(--surface-raised)}
+.qs-course-card progress::-webkit-progress-value{background:var(--accent)}
+.qs-course-card progress::-moz-progress-bar{background:var(--accent)}
+.qs-progress-panel progress{background:#ffffff40;color:var(--qs-amber);accent-color:var(--qs-amber)}
+.qs-progress-panel progress::-webkit-progress-bar{background:#ffffff40}
+.qs-progress-panel progress::-webkit-progress-value{background:var(--qs-amber)}
+.qs-progress-panel progress::-moz-progress-bar{background:var(--qs-amber)}
+.qc-student-editorial .qs-course-card .qc-course-copy p{font-size:13px;margin:5px 0}
+.qc-student-editorial .qs-course-card .qc-link{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding:14px 0 0;margin-block-start:20px}
+.qs-empty{width:100%;text-align:left;display:flex;align-items:flex-start;flex-direction:column;gap:12px}
+.qs-empty h3,.qs-empty p{margin:0}
+.qc-student-editorial .qs-study-hero h1{font-size:clamp(32px,4vw,62px)}
+.qs-progress-number{font-family:Georgia,serif;font-weight:400;font-size:clamp(58px,8vw,110px);line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.qs-progress-number small{font-size:.42em;letter-spacing:-.03em}
+.qs-progress-panel p{font-size:14px;margin:10px 0 22px}
+.qs-topic-list{border-top:1px solid var(--border)}
+.qs-topic-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:18px;border-bottom:1px solid var(--border);padding:20px 0}
+.qs-topic-index{font:14px monospace;color:var(--muted);align-self:start;padding-top:5px}
+.qc-student-editorial .qs-topic-copy .qc-mini-eyebrow{font-size:11px;margin:0 0 6px;overflow-wrap:anywhere}
+.qs-topic-copy h3{font-size:clamp(17px,1.8vw,23px);font-weight:650;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}
+.qs-topic-status{font-size:13px;color:var(--muted);margin:0}
+.qs-topic-status.qs-topic-done{color:#a5e5ba}
+[data-theme=light] .qs-topic-status.qs-topic-done{color:#22633d}
+@media(max-width:900px){.qs-welcome{grid-template-columns:1fr}.qs-index{padding:24px}.qc-student-editorial .qs-course-card{flex-basis:clamp(245px,44vw,330px)}.qs-resume-row{grid-template-columns:64px minmax(0,1fr)}.qs-resume-row>.button{grid-column:2;justify-self:start}}
+@media(max-width:1100px),(pointer:coarse) and (max-width:1366px){.qc-student-editorial .navigation a[aria-current]{box-shadow:inset 0 -2px var(--accent)}}
+@media(max-width:600px){.qc-student-editorial .main-content{padding:16px 12px 30px}.qc-student-editorial .qs-welcome-copy h1{font-size:clamp(34px,9vw,52px)}.qs-welcome-copy{padding:24px}.qs-masthead{font-size:10px}.qs-resume-row{grid-template-columns:48px minmax(0,1fr);gap:12px}.qs-bookmark svg{width:30px;height:30px}.qs-resume-row>.button{grid-column:1/-1;width:100%}.qc-student-editorial .qs-course-card{flex-basis:min(84%,300px)}.qs-topic-row{grid-template-columns:26px minmax(0,1fr);gap:10px}.qs-topic-row>.button{grid-column:2;justify-self:stretch}.qs-progress-number{font-size:72px}.qc-student-editorial .qs-course-card .qc-course-copy{padding:16px}}
+@media(prefers-reduced-motion:reduce){.qs-index a{transition:none}.qc-student-editorial .qs-page-shell{animation:none}}

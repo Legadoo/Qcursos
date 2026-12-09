@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="{% static 'css/mobile.css' %}">
 <script defer src="{% static 'js/mobile.js' %}"></script>
 {% block users_head %}{% endblock %}
+<link rel="stylesheet" href="{% static 'css/qc-editorial-admin.css' %}">
 </head><body class="mg-body">
 <a class="skip-link" href="#mg-content">Ir para o conteúdo</a>
 <header class="mg-header"><a class="brand brand-lockup" href="{% url 'management:dashboard' %}"><img width="36" height="36" alt="" src="{% if qc_brand.has_logo %}{% url 'management:logo' %}{% else %}{% static 'images/qcurso-mark.svg' %}{% endif %}"><span class="wordmark">{{ qc_brand.name }}<span class="brand-dot">.</span></span></a><span class="mg-tag">GESTÃO</span><div class="mg-header-actions"><a href="{% url 'home' %}" class="mg-site">Ver site ↗</a><button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8.5 8.5 0 0 1-11-11A9 9 0 1 0 20 15Z"/></svg></button></div></header>
@@ -24,6 +25,6 @@
 <a href="{% url 'account' %}"><svg viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></svg><span>Minha conta</span></a>
 {% if user.is_superuser %}<a href="{% url 'management:audit' %}" {% if request.resolver_match.view_name == 'management:audit' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span>Auditoria</span></a>{% endif %}
 <div class="mg-nav-bottom"><p class="mg-nav-label">CONTA</p><p class="mg-email">{{ user.email }}</p>{% if user.is_superuser %}<a href="{% url 'admin:index' %}">Admin técnico ↗</a>{% endif %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="mg-logout" type="submit">Sair da conta</button></form></div></nav>
-<main id="mg-content" class="mg-main" tabindex="-1">{% for message in messages %}<div class="mg-notice" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<main id="mg-content" class="mg-main" tabindex="-1"><div class="mg-folio"><span>QCurso / Espaço de gestão</span><span>Administração</span></div>{% for message in messages %}<div class="mg-notice" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
 {% if user.is_authenticated %}<form id="qc-presence-form" method="post" action="{% url 'qcurso_presence' %}" hidden aria-hidden="true">{% csrf_token %}</form><script defer src="{% static 'js/account-presence.js' %}"></script>{% endif %}
 </body></html>

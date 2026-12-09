@@ -1,0 +1,51 @@
+/* QCurso Editorial / 06. Payment screens only. */
+.qc-payment-editorial .qcp-checkout{max-width:1320px;margin:auto;min-width:0}
+.qc-payment-editorial .qcp-top,.qc-payment-editorial .qcp-mast,.qc-payment-editorial .qcp-folio{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:0 0 14px;margin-bottom:24px;font-size:11px;font-weight:700;letter-spacing:.12em}
+.qc-payment-editorial .qcp-mast a,.qc-payment-editorial .qcp-back{color:var(--accent);letter-spacing:0;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.qc-payment-editorial .qcp-mast span,.qc-payment-editorial .qcp-folio{color:var(--muted)}
+.qc-payment-editorial .qcp-checkout svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qc-payment-editorial .qcp-secure{display:flex;align-items:center;gap:8px;color:var(--muted);letter-spacing:0;font-size:13px}
+.qc-payment-editorial .qcp-intro{padding:clamp(20px,3vw,42px) 0;margin-bottom:12px}
+.qc-payment-editorial .qcp-heading{margin-bottom:12px}
+.qc-payment-editorial .qcp-description,.qc-payment-editorial .qcp-ledger-heading p{color:var(--muted);margin:0;max-width:60ch}
+.qc-payment-editorial .qcp-grid,.qc-payment-editorial .qcp-receipt-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+.qc-payment-editorial .qcp-card,.qc-payment-editorial .qcp-document,.qc-payment-editorial .qcp-receipt-state{background:var(--surface);border:1px solid var(--border);padding:clamp(18px,3vw,36px);min-width:0;overflow-wrap:anywhere}
+.qc-payment-editorial .qcp-banner{background:#244cbb;color:#f4f0e6;min-height:230px;padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:space-between;border-bottom:7px solid #f0b95c}
+.qc-payment-editorial .qcp-banner svg{width:40px;height:40px;color:#f0b95c}
+.qc-payment-editorial .qcp-banner small{letter-spacing:.17em;font-weight:650;font-size:11px;color:#f4f0e6}
+.qc-payment-editorial .qcp-banner h2,.qc-payment-editorial .qcp-summary h2,.qc-payment-editorial .qcp-state-title,.qc-payment-editorial .qcp-order h2,.qc-payment-editorial .qcp-empty h2{font:400 clamp(26px,3vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.qc-payment-editorial .qcp-banner p{margin:0;color:#f4f0e6}
+.qc-payment-editorial .qcp-subheading{margin:28px 0 12px;font-size:17px}
+.qc-payment-editorial .qcp-benefits{list-style:none;margin:0;padding:0}
+.qc-payment-editorial .qcp-benefits li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding:14px 0;font-size:14px}
+.qc-payment-editorial .qcp-benefits svg{color:var(--accent)}
+.qc-payment-editorial .qcp-summary{border-top:5px solid var(--ed-blue)}
+.qc-payment-editorial .qcp-summary h2{margin-bottom:12px;font-size:clamp(26px,2.5vw,36px)}
+.qc-payment-editorial .qcp-summary-label{color:var(--muted);font-size:13px;margin:0 0 8px}
+.qc-payment-editorial .qcp-divider{border:0;border-top:1px solid var(--border);margin:20px 0}
+.qc-payment-editorial .qcp-price{font:400 clamp(34px,4vw,60px)/1.05 Georgia,serif;letter-spacing:-.04em;margin-bottom:24px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.qc-payment-editorial .qcp-test,.qc-payment-editorial .qcp-error{padding:14px;margin:0 0 18px;font-size:14px;border-left:4px solid #f0b95c;background:#fff0cf;color:#624312;overflow-wrap:anywhere}
+.qc-payment-editorial .qcp-error{border-left-color:#ba3944;background:#fce7e7;color:#88262b}
+.qc-payment-editorial .qcp-actions{display:grid;gap:10px}
+.qc-payment-editorial .qcp-actions form{margin:0}
+.qc-payment-editorial .qcp-actions .button,.qc-payment-editorial .qcp-receipt-state .button{width:100%;white-space:normal;text-align:center;min-height:48px;border-radius:4px;gap:10px}
+.qc-payment-editorial .qcp-actions button:disabled{opacity:.55;cursor:not-allowed}
+.qc-payment-editorial .qcp-provider{display:flex;gap:10px;color:var(--muted);font-size:13px;line-height:1.5}
+.qc-payment-editorial .qcp-ledger-heading{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:end;gap:24px;padding:24px 0 30px;border-bottom:1px solid var(--border)}
+.qc-payment-editorial .qcp-ledger-art{aspect-ratio:1;background:#244cbb;color:#f4f0e6;padding:15px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:6px solid #f0b95c}
+.qc-payment-editorial .qcp-ledger-art span:first-child{font:400 44px Georgia,serif}.qc-payment-editorial .qcp-ledger-art span:last-child{font-size:11px;letter-spacing:.14em}
+.qc-payment-editorial .qcp-ledger{margin:24px 0}
+.qc-payment-editorial .qcp-order{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.8fr) minmax(0,.9fr) auto;align-items:center;gap:20px;padding:24px 16px;background:var(--surface);border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
+.qc-payment-editorial .qcp-order-date,.qc-payment-editorial .qcp-order-total{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.qc-payment-editorial .qcp-order-date>span,.qc-payment-editorial .qcp-order-total>span{font-size:10px;letter-spacing:.12em;font-weight:700}
+.qc-payment-editorial .qcp-order-total strong{font:400 24px Georgia,serif;color:var(--text)}
+.qc-payment-editorial .qcp-order h2{font-size:clamp(22px,2.2vw,32px);margin-bottom:10px}
+.qc-payment-editorial .qcp-status,.qc-payment-editorial .qcp-test-tag{display:inline-block;font-size:12px;font-weight:650;border:1px solid var(--border);padding:3px 9px;margin:0 6px 4px 0;color:var(--text)}
+.qc-payment-editorial .qcp-status[data-status=paid]{border-color:#3a9564}.qc-payment-editorial .qcp-status[data-status=open],.qc-payment-editorial .qcp-test-tag{border-color:#d39b43}.qc-payment-editorial .qcp-status[data-status=review],.qc-payment-editorial .qcp-status[data-status=reversed]{border-color:#ce6871}
+.qc-payment-editorial .qcp-empty{border:1px solid var(--border);background:var(--surface);padding:32px}.qc-payment-editorial .qcp-empty p{margin:12px 0 20px;color:var(--muted)}
+.qc-payment-editorial .qcp-document{border-top:5px solid #244cbb}.qc-payment-editorial .qcp-document h1{font-size:clamp(32px,4vw,60px)}
+.qc-payment-editorial .qcp-document-fields{margin:24px 0}.qc-payment-editorial .qcp-document-fields>div{border-top:1px solid var(--border);padding:15px 0;display:grid;gap:6px}.qc-payment-editorial .qcp-document-fields dt{font-size:12px;color:var(--muted)}.qc-payment-editorial .qcp-document-fields dd{margin:0;font-size:22px;font-weight:650}.qc-payment-editorial .qcp-document-fields .qcp-reference dd{font-size:14px;font-family:monospace;overflow-wrap:anywhere}
+.qc-payment-editorial .qcp-receipt-state{border-top:5px solid #f0b95c}.qc-payment-editorial .qcp-state-title{margin:12px 0 24px}.qc-payment-editorial .qcp-receipt-state p{color:var(--muted)}.qc-payment-editorial .qcp-receipt-state .button{margin-top:12px}
+@media(max-width:950px){.qc-payment-editorial .qcp-grid,.qc-payment-editorial .qcp-receipt-grid{grid-template-columns:minmax(0,1fr)}.qc-payment-editorial .qcp-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qc-payment-editorial .qcp-order-info{grid-column:1/-1;grid-row:1}.qc-payment-editorial .qcp-order>.button{grid-column:1/-1;justify-self:start}}
+@media(max-width:600px){.qc-payment-editorial .qcp-ledger-heading{grid-template-columns:1fr}.qc-payment-editorial .qcp-ledger-art{display:none}.qc-payment-editorial .qcp-top,.qc-payment-editorial .qcp-mast{gap:6px}.qc-payment-editorial .qcp-card,.qc-payment-editorial .qcp-document,.qc-payment-editorial .qcp-receipt-state{padding:16px}.qc-payment-editorial .qcp-order{padding:16px;gap:12px}.qc-payment-editorial .qcp-order>.button{width:100%}.qc-payment-editorial .qcp-banner{min-height:190px}.qc-payment-editorial .qcp-folio{margin-bottom:18px}.qc-payment-editorial .qcp-mast span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.qc-payment-editorial .button{transition:none}.qc-payment-editorial *{scroll-behavior:auto!important}}

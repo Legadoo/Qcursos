@@ -1,4 +1,32 @@
-{% extends 'base.html' %}{% block title %}{{ topic.title }}{% endblock %}{% block content %}<section class="feature-card"><span class="eyebrow">{{ enrollment.course.title }} / {{ topic.subject }}</span><h1>{{ topic.title }}</h1><p>{{ topic.description|linebreaksbr }}</p><div class="st-actions"><a class="button secondary" href="{% url 'courses:study' enrollment.course_id %}">Voltar ao curso</a><form method="post" action="{% url 'students:complete' enrollment.course_id topic.pk %}">{% csrf_token %}{% if progress.completed %}<button class="button secondary" name="action" value="undo">✓ Concluído — desfazer</button>{% else %}<button class="button" name="action" value="complete">Marcar como concluído</button>{% endif %}</form></div></section>
-{% if videos %}<section class="section"><h2>Videoaulas</h2><div class="feature-card">{% for v in videos %}<article class="qc-list"><div><strong>{{ v.title }}</strong><p>Videoaula {{ forloop.counter }}</p></div><a class="button secondary" href="{% url 'students:watch' enrollment.course_id topic.pk v.pk %}">Assistir</a></article>{% endfor %}</div></section>{% endif %}
-{% if pdfs %}<section class="section"><h2>Materiais de leitura</h2><div class="feature-card">{% for p in pdfs %}<article class="qc-list"><div><strong>{{ p.title }}</strong><p>Leitura online protegida</p></div><a class="button secondary" href="{% url 'courses:reader' enrollment.course_id topic.pk p.pk %}">Ler online</a></article>{% endfor %}</div></section>{% endif %}
-{% if question_count %}<section class="section"><h2>Questões</h2><article class="feature-card"><p>{{ question_count }} questões disponíveis. Receba a explicação após cada resposta.</p>{% if open_practice %}<a class="button" href="{% url 'students:practice' enrollment.course_id topic.pk open_practice.pk %}">Continuar exercícios</a>{% else %}<form method="post" action="{% url 'students:start' enrollment.course_id topic.pk %}">{% csrf_token %}<button class="button">Iniciar exercícios</button></form>{% endif %}</article></section>{% endif %}{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block body_class %}qc-editorial-page qc-lesson-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-lesson.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<div class="qc-page-shell ql-workspace">
+  <div class="ql-masthead"><a href="{% url 'courses:study' enrollment.course_id %}">← Voltar ao curso</a><span>CADERNO DE ESTUDOS / ASSUNTO</span></div>
+  <section class="ql-topic-hero" aria-labelledby="ql-topic-title">
+    <div class="ql-paper">
+      <span class="qc-mini-eyebrow">{{ enrollment.course.title }} / {{ topic.subject }}</span>
+      <h1 id="ql-topic-title">{{ topic.title }}</h1>
+      <div class="ql-description">{{ topic.description|linebreaksbr }}</div>
+    </div>
+    <aside class="ql-status-panel">
+      <span class="ql-label">SEU CADERNO / PROGRESSO</span>
+      <span class="ql-status-symbol" aria-hidden="true">{% if progress.completed %}✓{% else %}↗{% endif %}</span>
+      <strong>{% if progress.completed %}Assunto concluído{% else %}Assunto em aberto{% endif %}</strong>
+      <form method="post" action="{% url 'students:complete' enrollment.course_id topic.pk %}">{% csrf_token %}{% if progress.completed %}<button type="submit" class="button secondary" name="action" value="undo">✓ Concluído — desfazer</button>{% else %}<button type="submit" class="button" name="action" value="complete">Marcar como concluído</button>{% endif %}</form>
+    </aside>
+  </section>
+  <div class="ql-index" aria-label="Conteúdos deste assunto">
+    {% if videos %}<a href="#ql-videos"><small>01</small> Videoaulas <span aria-hidden="true">↓</span></a>{% endif %}
+    {% if pdfs %}<a href="#ql-materials"><small>02</small> Materiais de leitura <span aria-hidden="true">↓</span></a>{% endif %}
+    {% if question_count %}<a href="#ql-exercises"><small>03</small> Questões <span aria-hidden="true">↓</span></a>{% endif %}
+  </div>
+  {% if videos %}<section class="ql-section" id="ql-videos"><div class="ql-section-heading"><span class="qc-mini-eyebrow">01 / APRENDA</span><h2>Videoaulas.</h2></div><div class="ql-list">{% for v in videos %}<article class="ql-row"><span class="ql-row-number" aria-hidden="true">{{ forloop.counter|stringformat:'02d' }}</span><div><span class="ql-label">VIDEOAULA {{ forloop.counter }}</span><h3>{{ v.title }}</h3></div><a class="button secondary" href="{% url 'students:watch' enrollment.course_id topic.pk v.pk %}">Assistir <span aria-hidden="true">▷</span></a></article>{% endfor %}</div></section>{% endif %}
+  {% if pdfs %}<section class="ql-section" id="ql-materials"><div class="ql-section-heading"><span class="qc-mini-eyebrow">02 / REVISE</span><h2>Materiais de leitura.</h2></div><div class="ql-list">{% for p in pdfs %}<article class="ql-row"><span class="ql-row-number" aria-hidden="true">{{ forloop.counter|stringformat:'02d' }}</span><div><span class="ql-label">LEITURA ONLINE PROTEGIDA</span><h3>{{ p.title }}</h3></div><a class="button secondary" href="{% url 'courses:reader' enrollment.course_id topic.pk p.pk %}">Ler online <span aria-hidden="true">↗</span></a></article>{% endfor %}</div></section>{% endif %}
+  {% if question_count %}<section class="ql-section" id="ql-exercises"><div class="ql-section-heading"><span class="qc-mini-eyebrow">03 / PRATIQUE</span><h2>Questões.</h2></div><article class="ql-exercise"><div><strong>{{ question_count }}</strong><p>questões disponíveis. Receba a explicação após cada resposta.</p></div>{% if open_practice %}<a class="button" href="{% url 'students:practice' enrollment.course_id topic.pk open_practice.pk %}">Continuar exercícios</a>{% else %}<form method="post" action="{% url 'students:start' enrollment.course_id topic.pk %}">{% csrf_token %}<button type="submit" class="button">Iniciar exercícios</button></form>{% endif %}</article></section>{% endif %}
+</div>
+{% endblock %}

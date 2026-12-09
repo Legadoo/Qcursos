@@ -12,7 +12,11 @@
     function update() {
         root.dataset.theme = current;
         const meta = document.getElementById('theme-color');
-        if (meta) meta.content = current === 'dark' ? '#101114' : '#f4f5f7';
+        if (meta) {
+            const fallback = current === 'dark' ? '#101114' : '#f4f5f7';
+            const color = document.body ? getComputedStyle(document.body).backgroundColor : fallback;
+            meta.content = color && color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)' ? color : fallback;
+        }
         const button = document.querySelector('[data-theme-toggle]');
         if (button) {
             const label = current === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';

@@ -1,1 +1,13 @@
-{% extends 'base.html' %}{% block title %}Segurança da conta | QCurso{% endblock %}{% block content %}<section class="auth-container"><div class="auth-card">{% if validlink %}<h1>Crie uma nova senha</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button full" type="submit">Redefinir senha</button></form>{% else %}<h1>Link inválido ou expirado</h1><a class="button full" href="{% url 'account_security:reset' %}">Solicitar novo link</a>{% endif %}</div></section>{% endblock %}
+{% extends 'base.html' %}{% block title %}Segurança da conta | QCurso{% endblock %}{% load static %}
+{% block body_class %}qc-editorial-page qc-final-review{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-review.css' %}">{% endblock %}
+{% block content %}<section class="qc-page-shell qc-review-security" aria-label="Segurança da conta">
+    <div class="qc-auth-layout">
+      <aside class="qc-auth-aside">
+        <span class="qc-mini-eyebrow">QCURSO / CONTA</span>
+        <p class="qc-display">Seu acesso, protegido.</p>
+        <p class="qc-auth-copy">Gerencie as etapas de confirmação e segurança da sua conta.</p>
+        <div class="qr-security-index" aria-hidden="true"><span>01 / IDENTIDADE</span><span>02 / SEGURANÇA</span><span>03 / ACESSO</span></div>
+      </aside>
+      <div class="qc-auth-panel"><div class="auth-card qc-auth-card qc-auth-panel-inner"><span class="qc-mini-eyebrow">SEGURANÇA DA CONTA</span>{% if validlink %}<h1>Crie uma nova senha</h1><form method="post" class="qc-auth-form qc-auth-form--django">{% csrf_token %}{{ form.as_p }}<button class="button full" type="submit">Redefinir senha</button></form>{% else %}<h1>Link inválido ou expirado</h1><a class="button full" href="{% url 'account_security:reset' %}">Solicitar novo link</a>{% endif %}</div></div></div></section>{% endblock %}

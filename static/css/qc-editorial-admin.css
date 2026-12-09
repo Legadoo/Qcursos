@@ -1,0 +1,60 @@
+/* QCurso Editorial / 07. Exclusively the custom management workspace. */
+body.mg-body{--mg-nav:252px;--mg-head:76px;--background:#f4f0e6;--surface:#fffdf7;--surface-raised:#ebe7dc;--text:#192a43;--muted:#536174;--border:#d7d1c4;--header-bg:#fffdf7;--accent:#244cbb;--selected:#e5eaf8;--mg-blue:#244cbb;--mg-gold:#f0b95c;--mg-navy:#192a43;--radius:3px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;background:var(--background);color:var(--text)}
+:root[data-theme="dark"] body.mg-body{--background:#10192c;--surface:#16233b;--surface-raised:#202f49;--text:#f4f0e6;--muted:#bdc8db;--border:#394860;--header-bg:#16233b;--accent:#a5baff;--selected:#263b69}
+.mg-body .mg-header{background:var(--header-bg);border-bottom:1px solid var(--border);padding-inline:clamp(16px,2.4vw,36px);gap:16px}
+.mg-body .mg-header .wordmark{font-size:27px;letter-spacing:-1.5px;color:var(--text)}
+.mg-body .mg-header .brand-dot{color:var(--mg-gold)}
+.mg-body .mg-tag{border-left:1px solid var(--border);padding-left:16px;letter-spacing:.17em;color:var(--muted)}
+.mg-body .mg-site{font-weight:650;color:var(--accent)}
+.mg-body .theme-toggle{border-radius:3px}
+.mg-body .mg-nav{background:#192a43;color:#f4f0e6;border-right:0;padding:26px 16px;gap:4px}
+.mg-body .mg-nav-label{color:#b7c5dd;letter-spacing:.16em;font-size:10px;margin:0 12px 13px}
+.mg-body .mg-nav a,.mg-body .mg-logout{border-radius:2px;color:#d9e1ef;border-left:3px solid transparent;padding:12px 12px;line-height:1.35;transition:background .18s,color .18s}
+.mg-body .mg-nav a:hover,.mg-body .mg-logout:hover{background:#263c5c;color:#fff}
+.mg-body .mg-nav a[aria-current]{background:#244cbb;border-left-color:#f0b95c;color:#fff;font-weight:650}
+.mg-body .mg-nav-bottom{border-color:#465572}.mg-body .mg-email{color:#c7d3e5}.mg-body .mg-nav :focus-visible{outline-color:#f0b95c}
+.mg-body .mg-main{max-width:1800px;padding:clamp(22px,3.1vw,48px);min-width:0}
+.mg-body .mg-folio{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:13px;border-bottom:1px solid var(--border);margin-bottom:27px;color:var(--muted);font-size:10px;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.mg-body .mg-folio span:last-child{color:var(--accent)}
+.mg-body .mg-heading{margin-bottom:26px;min-width:0;overflow-wrap:anywhere}
+.mg-body .mg-heading h1,.mg-body .mg-main>section>h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(35px,4.1vw,62px);letter-spacing:-.045em;line-height:1.06;margin:8px 0 12px}
+.mg-body .eyebrow,.mg-body .qc-kicker{color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.17em}
+.mg-body .mg-heading p{max-width:72ch;font-size:14px;line-height:1.65;margin-bottom:14px}
+.mg-body .mg-card,.mg-body .qc-users-ui .mg-card{border:1px solid var(--border);border-radius:3px;box-shadow:none;padding:clamp(16px,2.1vw,28px);background:var(--surface);margin-bottom:20px;min-width:0;overflow-wrap:anywhere}
+.mg-body .mg-card h2,.mg-body .qc-users-ui .mg-card h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em;font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.2;margin-bottom:15px}
+.mg-body .mg-dashboard-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,.32fr);background:#244cbb;color:#f4f0e6;border-bottom:6px solid #f0b95c;margin-bottom:24px;min-width:0}
+.mg-body .mg-dashboard-hero .mg-heading{padding:clamp(24px,3vw,42px);margin:0;align-self:center}
+.mg-body .mg-dashboard-hero .eyebrow,.mg-body .mg-dashboard-hero p{color:#f4f0e6}.mg-body .mg-dashboard-hero p{margin:0}
+.mg-body .mg-dashboard-art{border-left:1px solid #ffffff4d;display:flex;align-items:center;justify-content:center;min-width:0;padding:24px}
+.mg-body .mg-dashboard-art svg{width:100%;max-width:180px;height:auto;display:block;color:#f0b95c}
+.mg-body .mg-metrics,.mg-body .lib-metrics{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+.mg-body :is(.mg-metrics,.lib-metrics) .mg-card{border-top:3px solid var(--accent);margin:0;gap:9px;padding:clamp(14px,1.8vw,24px)}
+.mg-body :is(.mg-metrics,.lib-metrics) .mg-card strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(30px,3.6vw,51px);letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.mg-body :is(.mg-metrics,.lib-metrics) .mg-card span{font-size:12px;font-weight:650;color:var(--muted)}
+.mg-body .mg-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.mg-body .mg-dashboard-grid .mg-actions{display:grid;grid-template-columns:1fr;gap:8px}.mg-body .mg-dashboard-grid .mg-actions a{justify-content:flex-start;text-align:left}
+.mg-body .mg-roadmap div{gap:10px;align-items:center}.mg-body .mg-roadmap span{font-family:Georgia,serif;font-size:20px;font-weight:400;min-width:28px}.mg-body .mg-roadmap small{font-size:11px;text-align:right}
+/* Configured primary remains active for actual primary actions. */
+.mg-body .button,.mg-body .qc-users-ui .button{border-radius:3px;min-height:44px;line-height:1.35;font-size:13px;white-space:normal;text-align:center;overflow-wrap:anywhere;box-shadow:none}
+.mg-body .button.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}.mg-body .button.secondary:hover{background:var(--selected);color:var(--accent)}
+.mg-body .button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.mg-body .mg-actions{align-items:center;gap:10px}
+.mg-body .mg-card form{min-width:0;max-width:100%}
+.mg-body :is(.mg-form,.mg-filter,.lib-form,.mg-card,.mg-audit) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=color]),select,textarea){max-width:100%;min-width:0;background:var(--background);border:1px solid var(--border);color:var(--text);border-radius:3px;padding:10px 12px;min-height:44px;font:inherit}
+.mg-body :is(.mg-form,.lib-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=color]),select,textarea){width:100%}
+.mg-body .mg-card textarea{resize:vertical}.mg-body .lib-form label{display:block;font-weight:650;margin-bottom:6px}.mg-body :is(input[type=checkbox],input[type=radio]){accent-color:var(--accent)}
+.mg-body :is(.mg-form,.lib-form) .errorlist{color:#a01b31}.mg-body .mg-notice{border-radius:3px;border-left:3px solid var(--accent);background:var(--selected)}
+:root[data-theme="dark"] .mg-body :is(.mg-form,.lib-form) .errorlist{color:#ff9da6}
+.mg-body .mg-table-wrap{max-width:100%;overflow-x:auto}.mg-body .mg-table th{background:var(--surface-raised);font-size:11px;letter-spacing:.07em;text-transform:uppercase}.mg-body .mg-table td{line-height:1.5}.mg-body .mg-table tbody tr:hover{background:var(--selected)}
+.mg-body .qc-users-ui .qc-avatar,.mg-body .lib-symbol{background:var(--selected);color:var(--accent);border-radius:2px}.mg-body .qc-users-ui :is(.qc-info-item,.qc-permission-choice,.qc-enroll-metrics>div,.qc-more summary){border-radius:3px}
+.mg-body .lib-crumb{font-size:12px;letter-spacing:.05em}.mg-body .lib-item,.mg-body .qc-list{padding-block:18px}.mg-body .lib-item-main strong{font-size:16px;letter-spacing:-.01em}.mg-body .lib-status{border-radius:3px}.mg-body .lib-remove{border-radius:3px;color:var(--text)}.mg-body .lib-remove:hover{background:var(--surface-raised)}
+.mg-body .mg-preview{border-radius:3px;background:var(--background);border:1px solid var(--border)}
+.mg-body .mg-finance-order{border-left:3px solid var(--accent)}.mg-body .mg-finance-order form{border-top:1px solid var(--border);padding-top:14px;display:flex;align-items:end;flex-wrap:wrap;gap:10px}.mg-body .mg-finance-order form label{flex:1 0 100%;font-size:13px;font-weight:650}.mg-body .mg-finance-order form input{flex:1 1 220px}.mg-body .mg-finance-filter form{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.mg-body .mg-audit article.mg-audit-event{border-radius:3px!important;border-left:3px solid var(--accent)!important}.mg-body .mg-audit label{font-size:13px;font-weight:650}.mg-body .mg-audit label input,.mg-body .mg-audit label select{display:block;width:100%;margin-top:5px}.mg-body .mg-audit dd{margin-left:0;overflow-wrap:anywhere}.mg-body .mg-audit dt{font-weight:650}
+/* Preserve native scrolling, protected reader and user workspace's container breakpoints. */
+.mg-body :focus-visible{outline:2px solid var(--accent);outline-offset:3px}.mg-body .skip-link:focus{background:#244cbb;color:#fff}
+@media (min-width:1101px){.mg-body .mg-main{margin-left:var(--mg-nav)}}
+@media(max-width:1100px){.mg-body .mg-nav{width:100%;padding:5px max(6px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));border-top:1px solid #465572;gap:3px}.mg-body .mg-nav>a{padding:5px 4px;min-width:76px;flex:1 0 76px;border-left:0;border-top:2px solid transparent;font-size:11px}.mg-body .mg-nav>a[aria-current]{border-top-color:#f0b95c}.mg-body .mg-main{margin-left:0;padding:24px max(16px,env(safe-area-inset-left,0px)) calc(var(--qc-bottom,76px) + env(safe-area-inset-bottom,0px) + 28px)}.mg-body .mg-metrics,.mg-body .lib-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.mg-body{--mg-head:62px}.mg-body .mg-header{padding-inline:12px;gap:8px}.mg-body .mg-header .wordmark{font-size:23px}.mg-body .mg-header-actions{gap:8px}.mg-body .mg-tag{display:none}.mg-body .mg-folio{margin-bottom:18px;font-size:9px}.mg-body .mg-dashboard-grid{grid-template-columns:1fr;gap:0}.mg-body .mg-dashboard-hero{grid-template-columns:1fr}.mg-body .mg-dashboard-art{display:none}.mg-body .mg-heading h1,.mg-body .mg-main>section>h1{font-size:clamp(32px,9vw,45px)}.mg-body .mg-editor,.mg-body .lib-editor{grid-template-columns:1fr}.mg-body .mg-finance-filter form>*{flex:1 1 100%}.mg-body .mg-finance-order form input,.mg-body .mg-finance-order form button{width:100%}.mg-body .mg-roadmap div{flex-wrap:wrap}.mg-body .mg-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){.mg-body .mg-nav a,.mg-body .mg-logout,.mg-body .button{transition:none}.mg-body{scroll-behavior:auto}}
+@media print{.mg-body .mg-header,.mg-body .mg-nav{display:none!important}.mg-body .mg-main{margin:0;padding:0}.mg-body .qc-reader-paper,.mg-body .qc-reader-controls{display:none!important}}

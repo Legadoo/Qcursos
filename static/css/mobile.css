@@ -93,3 +93,6 @@ body{overflow-wrap:break-word}
 }
 @media(prefers-reduced-motion:reduce){.st-rail{scroll-behavior:auto}}
 @media print{.navigation,.mg-nav,.qc-rail-buttons{display:none!important}.qc-reader-paper,.qc-reader-controls{display:none!important}}
+
+/* Etapa 09: native scrolling for reduced-motion preference. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

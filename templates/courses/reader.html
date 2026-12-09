@@ -1,1 +1,23 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Leitura protegida{% endblock %}{% block extra_head %}<link rel="stylesheet" href="{% static 'css/library.css' %}">{% endblock %}{% block content %}<section class="feature-card qc-reader"><span class="eyebrow">LEITURA ONLINE</span><h1>{{ pdf.title }}</h1><p>Página {{ number }} de {{ total }} · Uso individual</p><a class="button secondary" href="{% url 'courses:topic' course_id pdf.topic_id %}">Voltar ao assunto</a><nav class="qc-reader-controls" aria-label="Navegação do material">{% if previous %}<a class="button secondary" href="?pagina={{ previous }}">Anterior</a>{% endif %}<form class="qc-reader-jump" method="get"><label for="page-number">Página</label><input id="page-number" type="number" name="pagina" min="1" max="{{ total }}" value="{{ number }}" required><button class="button secondary">Ir</button></form>{% if next_page %}<a class="button" href="?pagina={{ next_page }}">Próxima</a>{% endif %}</nav><div class="qc-reader-paper" id="qc-reader-paper"><img src="{% url 'courses:pdf_page' course_id pdf.topic_id pdf.pk number %}" alt="Página {{ number }} de {{ total }}" draggable="false"></div><script defer src="{% static 'js/pdf-reader.js' %}"></script><p>Material de leitura individual, identificado por marca-d'água.</p></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Leitura protegida{% endblock %}
+{% block body_class %}qc-editorial-page qc-lesson-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/library.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-lesson.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<div class="qc-page-shell ql-workspace ql-reader-page">
+  <div class="ql-masthead"><a href="{% url 'courses:topic' course_id pdf.topic_id %}">← Voltar ao assunto</a><span>CADERNO DE ESTUDOS / LEITURA</span></div>
+  <section class="qc-reader ql-reader" aria-labelledby="ql-reader-title">
+    <div class="ql-reader-heading"><div><span class="qc-mini-eyebrow">LEITURA ONLINE / USO INDIVIDUAL</span><h1 id="ql-reader-title">{{ pdf.title }}</h1></div><div class="ql-folio"><span>PÁGINA</span><strong>{{ number }} <small>/ {{ total }}</small></strong></div></div>
+    <nav class="qc-reader-controls ql-reader-controls" aria-label="Navegação do material">
+      {% if previous %}<a class="button secondary" href="?pagina={{ previous }}">← Anterior</a>{% else %}<button class="button secondary" type="button" disabled>← Anterior</button>{% endif %}
+      <form class="qc-reader-jump" method="get"><label for="page-number">Página</label><input id="page-number" type="number" inputmode="numeric" name="pagina" min="1" max="{{ total }}" value="{{ number }}" required><button class="button secondary" type="submit">Ir</button></form>
+      {% if next_page %}<a class="button" href="?pagina={{ next_page }}">Próxima →</a>{% else %}<button class="button secondary" type="button" disabled>Próxima →</button>{% endif %}
+    </nav>
+    <progress class="ql-reading-progress" max="{{ total }}" value="{{ number }}" aria-label="Posição no material"></progress>
+    <div class="qc-reader-paper" id="qc-reader-paper"><img src="{% url 'courses:pdf_page' course_id pdf.topic_id pdf.pk number %}" alt="Página {{ number }} de {{ total }}" draggable="false"></div>
+    <script defer src="{% static 'js/pdf-reader.js' %}"></script>
+    <div class="ql-reader-note"><span aria-hidden="true">▧</span><p>Material de leitura individual, identificado por marca-d'água.</p></div>
+  </section>
+</div>
+{% endblock %}

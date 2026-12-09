@@ -10,7 +10,7 @@
   const cards = Array.from(grid.children).filter(el => el.classList.contains('qc-course-card'));
   if (cards.length < 2) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let wantsStack = !motion.matches, active = false, frame = 0, resizeFrame = 0;
+  let wantsStack = false, active = false, frame = 0, resizeFrame = 0;
   toolbar.hidden = false;
   function reset() {
     root.classList.remove('qc-stack-on');
@@ -53,10 +53,10 @@
         active=true;
       } else reset();
     }
-    toggle.textContent = active ? 'Exibir em lista' : 'Exibir em pilha';
+    toggle.textContent = active ? 'Exibir em slides' : 'Exibir em pilha';
     toggle.setAttribute('aria-pressed',String(active));
     toggle.disabled = motion.matches;
-    root.querySelector('[data-qc-stack-hint]').textContent = active ? 'Role a página para explorar os preparatórios.' : (motion.matches ? 'Animação reduzida nas preferências do dispositivo.' : 'Visualização em lista. A pilha é ativada quando há espaço suficiente na tela.');
+    root.querySelector('[data-qc-stack-hint]').textContent = active ? 'Role a página para explorar os preparatórios.' : (motion.matches ? 'Animação reduzida nas preferências do dispositivo.' : 'Explore os preparatórios ou alterne para a visualização em pilha.');
     schedule();
   }
   function scheduleLayout(){ if (!resizeFrame) resizeFrame=requestAnimationFrame(layout); }
@@ -65,7 +65,7 @@
   document.addEventListener('keydown', e => { if(e.key==='Tab' && active) { wantsStack=false; layout(); } }, true);
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', scheduleLayout, {passive:true});
-  if (motion.addEventListener) motion.addEventListener('change',()=>{ wantsStack=!motion.matches; scheduleLayout(); });
+  if (motion.addEventListener) motion.addEventListener('change',()=>{ wantsStack=false; scheduleLayout(); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLayout);
   layout();
 })();

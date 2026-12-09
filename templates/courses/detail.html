@@ -1,1 +1,86 @@
-{% extends 'base.html' %}{% block title %}{{ course.title }}{% endblock %}{% block content %}<section class="feature-card qc-detail" style="--course-accent:{{ course.accent }}"><span class="eyebrow">{{ course.contest }} · {{ course.edition }}</span><h1>{{ course.title }}</h1><p>{{ course.role }}</p>{% if course.has_cover %}<img class="qc-detail-cover" src="{% url 'courses:cover' course.pk %}" alt="Capa do preparatório">{% endif %}<p>{{ course.description|linebreaksbr }}</p><h2>R$ {{ course.price }}</h2><p>{{ course.access_days }} dias de acesso</p>{% if owned %}<a class="button" href="{% url 'courses:study' course.pk %}">Acessar preparatório</a>{% else %}{% if user.is_authenticated %}<a class="button" href="{% url 'payments:checkout' course.pk %}">Comprar preparatório</a>{% else %}<p>Entre na sua conta para comprar.</p>{% endif %}{% if not user.is_authenticated %}<a class="button" href="{% url 'login' %}?next={% url 'courses:detail' course.pk %}">Entrar na conta</a>{% endif %}{% endif %}</section><section class="section"><h2>Conteúdo programático</h2><div class="feature-card">{% for link in links %}<p>{{ link.topic.subject }} · {% if link.topic.parent %}{{ link.topic.parent }} / {% endif %}{{ link.topic.title }}</p>{% endfor %}</div></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ course.title }} | {{ qc_brand.name }}{% endblock %}
+{% block body_class %}qc-editorial-page{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<section class="qc-page-shell qc-course-detail-page">
+    <section class="qc-course-hero" style="--course-accent:{{ course.accent }}">
+        <div class="qc-course-hero-copy">
+            <span class="qc-mini-eyebrow">{{ course.contest }} · {{ course.edition }}</span>
+            <h1>{{ course.title }}</h1>
+            <p class="qc-course-role">{{ course.role }}</p>
+            <div class="qc-course-meta">
+                <span>R$ {{ course.price }}</span>
+                <span>{{ course.access_days }} dias de acesso</span>
+            </div>
+            <div class="qc-course-actions">
+                {% if owned %}
+                    <a class="button" href="{% url 'courses:study' course.pk %}">Acessar preparatório</a>
+                {% else %}
+                    {% if user.is_authenticated %}
+                        <a class="button" href="{% url 'payments:checkout' course.pk %}">Comprar preparatório</a>
+                    {% else %}
+                        <a class="button" href="{% url 'login' %}?next={% url 'courses:detail' course.pk %}">Entrar para comprar</a>
+                    {% endif %}
+                {% endif %}
+                <a class="button secondary" href="{% url 'courses:catalog' %}">Voltar ao catálogo</a>
+            </div>
+        </div>
+        <div class="qc-course-hero-media">
+            {% if course.has_cover %}
+                <img class="qc-detail-cover" src="{% url 'courses:cover' course.pk %}" alt="Capa do preparatório">
+            {% else %}
+                <div class="qc-course-cover-fallback">
+                    <span>{{ course.contest }}</span>
+                    <strong>{{ course.role }}</strong>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="qc-course-detail-grid">
+        <article class="feature-card qc-editorial-card qc-course-story">
+            <span class="qc-mini-eyebrow">VISÃO GERAL</span>
+            <h2>Sobre este preparatório</h2>
+            <div class="qc-course-description">{{ course.description|linebreaksbr }}</div>
+        </article>
+
+        <aside class="feature-card qc-editorial-card qc-course-sidebar">
+            <span class="qc-mini-eyebrow">ACESSO</span>
+            <h2>Informações rápidas</h2>
+            <ul class="qc-info-list">
+                <li><strong>Valor</strong><span>R$ {{ course.price }}</span></li>
+                <li><strong>Duração</strong><span>{{ course.access_days }} dias</span></li>
+            </ul>
+            {% if not owned and not user.is_authenticated %}
+            <p class="qc-help-copy">Entre na sua conta para prosseguir com a compra.</p>
+            {% endif %}
+        </aside>
+    </section>
+
+    <section class="section qc-syllabus-section">
+        <div class="qc-section-headline">
+            <div>
+                <span class="qc-mini-eyebrow">CONTEÚDO</span>
+                <h2>Conteúdo programático</h2>
+                <p class="qc-section-summary">Assuntos vinculados a este preparatório.</p>
+            </div>
+        </div>
+        <div class="feature-card qc-editorial-card qc-syllabus-card">
+            {% for link in links %}
+                <div class="qc-syllabus-row">
+                    <strong>{{ link.topic.subject }}</strong>
+                    <span>{% if link.topic.parent %}{{ link.topic.parent }} / {% endif %}{{ link.topic.title }}</span>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>Conteúdo em preparação</h3>
+                    <p>Os assuntos vinculados a este preparatório aparecerão aqui.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

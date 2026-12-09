@@ -1,4 +1,58 @@
-{% extends 'base.html' %}{% block title %}Meus estudos | QCurso{% endblock %}{% block content %}
-<section class="hero st-hero"><div class="hero-content"><span class="eyebrow">MEU ESPAÇO DE ESTUDOS</span><h1>Olá, {{ user.first_name|default:'estudante' }}.</h1><p>Seu próximo passo começa aqui.</p>{% if recent %}<a class="button" href="{% url 'courses:topic' recent.enrollment.course_id recent.topic_id %}">Continuar estudando</a>{% else %}<a class="button" href="#meus-preparatorios">Meus preparatórios</a>{% endif %}</div></section>
-{% if recent %}<section class="section"><h2>Continue estudando</h2><article class="feature-card st-resume"><div><span class="eyebrow">{{ recent.enrollment.course.title }}</span><h3>{{ recent.topic.title }}</h3><p>Último acesso: {{ recent.visited_at|date:'d/m/Y H:i' }}</p></div><a class="button" href="{% url 'courses:topic' recent.enrollment.course_id recent.topic_id %}">Retomar assunto</a></article></section>{% endif %}
-<section class="section" id="meus-preparatorios"><div class="qc-rail-wrap"><div class="qc-rail-head"><h2>Meus preparatórios</h2><div class="qc-rail-buttons" hidden><button class="qc-rail-arrow" type="button" data-rail-prev aria-label="Preparatórios anteriores" aria-controls="qc-my-courses">‹</button><button class="qc-rail-arrow" type="button" data-rail-next aria-label="Próximos preparatórios" aria-controls="qc-my-courses">›</button></div></div><div class="st-rail" id="qc-my-courses" data-qc-rail tabindex="0" role="region" aria-label="Seus preparatórios">{% for row in rows %}{% with e=row.enrollment %}<article class="qc-course-card st-course" style="--course-accent:{{ e.course.accent }}"><a href="{% url 'courses:study' e.course_id %}"><div class="qc-course-cover">{% if e.has_cover %}<img src="{% url 'courses:cover' e.course_id %}" alt="" loading="lazy">{% else %}<span>{{ e.course.contest.name }}</span>{% endif %}</div><div class="qc-course-copy"><h3>{{ e.course.title }}</h3><p>{{ e.course.role }}</p><progress max="100" value="{{ row.percent }}" aria-label="Progresso do preparatório"></progress><p>{{ row.percent }}% · {{ row.done }} de {{ row.total }} assuntos</p><p>Acesso até {{ e.expires_at|date:'d/m/Y' }}</p><span class="qc-link">Acessar preparatório →</span></div></a></article>{% endwith %}{% empty %}<div class="empty-state"><h3>Você ainda não tem cursos ativos.</h3><a class="button" href="{% url 'courses:catalog' %}">Explorar preparatórios</a></div>{% endfor %}</div></div>{% include 'courses/pagination.html' %}</section><section class="section"><a class="button secondary" href="{% url 'courses:catalog' %}">Explorar todos os concursos</a> <a class="button secondary" href="{% url 'payments:history' %}">Minhas compras</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Meus estudos | QCurso{% endblock %}
+{% block body_class %}qc-editorial-page qc-student-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-student.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<div class="qc-page-shell qs-dashboard">
+    <div class="qs-masthead"><span>QCURSO / ÁREA DO ALUNO</span><span>SEU CADERNO DE ESTUDOS</span></div>
+    <section class="qs-welcome" aria-labelledby="qs-welcome-title">
+        <div class="qs-welcome-copy">
+            <span class="qc-mini-eyebrow">MEU ESPAÇO DE ESTUDOS</span>
+            <h1 id="qs-welcome-title">Olá, <em>{{ user.first_name|default:'estudante' }}.</em></h1>
+            <p>Seu próximo passo começa aqui.</p>
+            {% if recent %}<a class="button" href="{% url 'courses:topic' recent.enrollment.course_id recent.topic_id %}">Continuar estudando <span aria-hidden="true">↗</span></a>{% else %}<a class="button" href="#meus-preparatorios">Meus preparatórios <span aria-hidden="true">↓</span></a>{% endif %}
+        </div>
+        <aside class="qs-index" aria-label="Atalhos de estudo">
+            <span class="qs-index-label">ÍNDICE / ACESSO RÁPIDO</span>
+            <a href="#meus-preparatorios"><small>01</small><span>Meus preparatórios</span><span aria-hidden="true">↓</span></a>
+            <a href="{% url 'students:question_hub' %}"><small>02</small><span>Banco de questões</span><span aria-hidden="true">↗</span></a>
+            <a href="{% url 'courses:catalog' %}"><small>03</small><span>Explorar concursos</span><span aria-hidden="true">↗</span></a>
+            <a href="{% url 'payments:history' %}"><small>04</small><span>Minhas compras</span><span aria-hidden="true">↗</span></a>
+        </aside>
+    </section>
+    {% if recent %}
+    <section class="qs-section qs-resume" aria-labelledby="qs-resume-title">
+        <div class="qs-section-title"><span class="qc-mini-eyebrow">01 / RETOMAR</span><h2 id="qs-resume-title">Continue estudando.</h2></div>
+        <article class="qs-resume-row">
+            <div class="qs-bookmark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 7h22v34L24 33 13 41z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 16h10M19 22h10" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div class="qs-resume-copy"><span class="qc-mini-eyebrow">{{ recent.enrollment.course.title }}</span><h3>{{ recent.topic.title }}</h3><p>Último acesso: {{ recent.visited_at|date:'d/m/Y H:i' }}</p></div>
+            <a class="button secondary" href="{% url 'courses:topic' recent.enrollment.course_id recent.topic_id %}">Retomar assunto <span aria-hidden="true">↗</span></a>
+        </article>
+    </section>
+    {% endif %}
+    <section class="qs-section" id="meus-preparatorios" aria-labelledby="qs-courses-title">
+        <div class="qc-rail-wrap">
+            <div class="qc-rail-head qs-rail-head"><div class="qs-section-title"><span class="qc-mini-eyebrow">MINHA BIBLIOTECA</span><h2 id="qs-courses-title">Meus preparatórios.</h2></div><div class="qc-rail-buttons" hidden><button class="qc-rail-arrow" type="button" data-rail-prev aria-label="Preparatórios anteriores" aria-controls="qc-my-courses">‹</button><button class="qc-rail-arrow" type="button" data-rail-next aria-label="Próximos preparatórios" aria-controls="qc-my-courses">›</button></div></div>
+            <div class="st-rail qs-course-rail" id="qc-my-courses" data-qc-rail tabindex="0" role="region" aria-label="Seus preparatórios">
+                {% for row in rows %}{% with e=row.enrollment %}
+                <article class="qc-course-card st-course qs-course-card" style="--course-accent:{{ e.course.accent }}">
+                    <a href="{% url 'courses:study' e.course_id %}">
+                        <div class="qc-course-cover qs-course-cover">{% if e.has_cover %}<img src="{% url 'courses:cover' e.course_id %}" alt="" loading="lazy">{% else %}<div class="qs-book-cover"><small>QCURSO / PREPARATÓRIO</small><strong>{{ e.course.contest.name }}</strong><span>ESTUDE COM PROPÓSITO <b aria-hidden="true">↗</b></span></div>{% endif %}</div>
+                        <div class="qc-course-copy">
+                            <h3>{{ e.course.title }}</h3><p>{{ e.course.role }}</p>
+                            <div class="qs-progress-head"><span>Seu progresso</span><strong>{{ row.percent }}%</strong></div>
+                            <progress max="100" value="{{ row.percent }}" aria-label="Progresso do preparatório"></progress>
+                            <p>{{ row.done }} de {{ row.total }} assuntos</p><p>Acesso até {{ e.expires_at|date:'d/m/Y' }}</p>
+                            <span class="qc-link">Acessar preparatório <span aria-hidden="true">↗</span></span>
+                        </div>
+                    </a>
+                </article>
+                {% endwith %}{% empty %}<div class="empty-state qs-empty"><h3>Você ainda não tem cursos ativos.</h3><p>Encontre um preparatório para começar sua jornada.</p><a class="button" href="{% url 'courses:catalog' %}">Explorar preparatórios</a></div>{% endfor %}
+            </div>
+        </div>
+        {% include 'courses/pagination.html' %}
+    </section>
+</div>
+{% endblock %}

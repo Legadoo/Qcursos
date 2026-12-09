@@ -1,1 +1,28 @@
-{% extends 'base.html' %}{% block title %}Pedido | QCurso{% endblock %}{% block content %}<section class="feature-card"><span class="eyebrow">PEDIDO</span><h1>{{ order.title }}</h1><h2>{{ order.get_status_display }}</h2><p>R$ {{ order.amount }} · {{ order.access_days }} dias</p><p>Referência: {{ order.reference }}</p>{% if not order.live %}<p>Pedido de teste, sem acesso real.</p>{% endif %}{% if order.status == 'open' %}<p>Aguardando confirmação do Mercado Pago. Atualize esta página para consultar a situação.</p><a class="button" href="{% url 'payments:checkout' order.course_id %}">Retomar pagamento</a>{% endif %}{% if order.status == 'paid' and order.live %}<a class="button" href="{% url 'courses:mine' %}">Meus preparatórios</a>{% endif %}{% if order.status == 'review' or order.status == 'reversed' %}<p>Entre em contato com a administração para verificar o pedido.</p>{% endif %}<p><a href="{% url 'payments:history' %}">Minhas compras</a></p></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}qc-editorial-page qc-payment-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-payment.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block title %}Pedido | QCurso{% endblock %}
+{% block content %}
+<section class="qc-page-shell qcp-receipt">
+  <div class="qcp-mast"><a href="{% url 'payments:history' %}">← Minhas compras</a><span>QCURSO / PEDIDO</span></div>
+  <div class="qcp-receipt-grid">
+    <article class="qcp-document">
+      <div class="qcp-folio"><span>REGISTRO DE PEDIDO</span><span>Q /</span></div>
+      <span class="qc-mini-eyebrow">PREPARATÓRIO</span><h1>{{ order.title }}</h1>
+      <dl class="qcp-document-fields"><div><dt>Valor do pedido</dt><dd>R$ {{ order.amount }}</dd></div><div><dt>Período de acesso</dt><dd>{{ order.access_days }} dias</dd></div><div class="qcp-reference"><dt>Referência</dt><dd>{{ order.reference }}</dd></div></dl>
+      {% if not order.live %}<div class="qcp-test"><strong>Ambiente de teste</strong><br>Pedido de teste, sem acesso real.</div>{% endif %}
+    </article>
+    <aside class="qcp-receipt-state">
+      <div class="qcp-folio"><span>ACOMPANHAMENTO</span><span>02</span></div>
+      <span class="qc-mini-eyebrow">SITUAÇÃO DO PEDIDO</span>
+      <h2 class="qcp-state-title" data-status="{{ order.status }}">{{ order.get_status_display }}</h2>
+      {% if order.status == 'open' %}<p>Aguardando confirmação do Mercado Pago. Atualize esta página para consultar a situação.</p><a class="button" href="{% url 'payments:checkout' order.course_id %}">Retomar pagamento</a>{% endif %}
+      {% if order.status == 'paid' and order.live %}<a class="button" href="{% url 'courses:mine' %}">Meus preparatórios</a>{% endif %}
+      {% if order.status == 'review' or order.status == 'reversed' %}<p>Entre em contato com a administração para verificar o pedido.</p>{% endif %}
+      <a class="button secondary" href="{% url 'payments:history' %}">Minhas compras</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

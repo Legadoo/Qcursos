@@ -1,1 +1,23 @@
-{% extends 'base.html' %}{% block title %}Minhas compras{% endblock %}{% block content %}<section class="section"><h1>Minhas compras</h1>{% for order in page_obj %}<article class="feature-card"><h2>{{ order.title }}</h2><p>R$ {{ order.amount }} · {{ order.get_status_display }}{% if not order.live %} · Teste{% endif %}</p><p>{{ order.created_at|date:'d/m/Y H:i' }}</p><a class="button secondary" href="{% url 'payments:receipt' order.reference %}">Ver pedido</a></article>{% empty %}<p>Nenhuma compra registrada.</p>{% endfor %}{% include 'courses/pagination.html' %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}qc-editorial-page qc-payment-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-payment.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block title %}Minhas compras{% endblock %}
+{% block content %}
+<section class="qc-page-shell qcp-history">
+  <div class="qcp-mast"><a href="{% url 'account' %}">← Minha conta</a><span>QCURSO / COMPRAS</span></div>
+  <div class="qcp-ledger-heading"><div><span class="qc-mini-eyebrow">ARQUIVO / PEDIDOS</span><h1>Minhas compras.</h1><p>Consulte seus pedidos e acompanhe a situação de cada pagamento.</p></div><div class="qcp-ledger-art" aria-hidden="true"><span>Q /</span><span>01 — 02</span></div></div>
+  <div class="qcp-ledger">
+    {% for order in page_obj %}
+      <article class="qcp-order">
+        <div class="qcp-order-date"><span>PEDIDO</span><time>{{ order.created_at|date:'d/m/Y H:i' }}</time></div>
+        <div class="qcp-order-info"><h2>{{ order.title }}</h2><span class="qcp-status" data-status="{{ order.status }}">{{ order.get_status_display }}</span>{% if not order.live %}<span class="qcp-test-tag">Teste</span>{% endif %}</div>
+        <div class="qcp-order-total"><span>VALOR</span><strong>R$ {{ order.amount }}</strong></div>
+        <a class="button secondary" href="{% url 'payments:receipt' order.reference %}">Ver pedido →</a>
+      </article>
+    {% empty %}<div class="qcp-empty"><span class="qc-mini-eyebrow">ARQUIVO VAZIO</span><h2>Nenhuma compra registrada.</h2><p>Seus pedidos serão apresentados aqui.</p><a class="button" href="{% url 'courses:catalog' %}">Explorar preparatórios →</a></div>{% endfor %}
+  </div>
+  {% include 'courses/pagination.html' %}
+</section>
+{% endblock %}

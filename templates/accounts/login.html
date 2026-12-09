@@ -1,70 +1,82 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Entrar | {{ qc_brand.name }}{% endblock %}
 
+{% block body_class %}qc-editorial-page{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
 {% block content %}
+<section class="qc-page-shell qc-auth-page">
+    <div class="qc-auth-layout">
+        <aside class="qc-auth-aside">
+            <span class="qc-mini-eyebrow">ACESSO</span>
+            <p class="qc-display">Entre e retome o seu plano de estudo.</p>
+            <p class="qc-auth-copy">Acesse sua conta para continuar seus preparatórios, revisar conteúdos e acompanhar sua evolução.</p>
+            <ul class="qc-auth-benefits">
+                <li>Planejamento organizado por preparatório</li>
+                <li>Questões com feedback e explicação</li>
+                <li>Ambiente de estudo pensado para foco</li>
+            </ul>
+        </aside>
 
-<section class="auth-container">
+        <div class="qc-auth-panel">
+            <div class="qc-auth-panel-inner auth-card qc-auth-card">
+                <a class="brand brand-lockup qc-auth-brand" href="{% url 'home' %}" aria-label="{{ qc_brand.name }} — início">
+                    <img src="{% if qc_brand.has_logo %}{% url 'management:logo' %}{% else %}{% static 'images/qcurso-mark.svg' %}{% endif %}" width="34" height="34" style="object-fit:contain" alt="">
+                    <span class="wordmark">{{ qc_brand.name }}<span class="brand-dot">.</span></span>
+                </a>
 
-    <div class="auth-card">
+                <div class="qc-auth-heading">
+                    <span class="qc-mini-eyebrow">BEM-VINDO DE VOLTA</span>
+                    <h1>Entrar</h1>
+                    <p>Use seu e-mail e senha para acessar sua área de estudos.</p>
+                </div>
 
-        <a class="brand" href="{% url 'home' %}">
-            <span>Q</span>Curso
-        </a>
+                {% if request.GET.sessao == 'encerrada' %}
+                    <div class="form-error" role="alert">Sua sessão foi encerrada. Pode ter ocorrido um novo login em outro dispositivo. Entre novamente para continuar.</div>
+                {% elif request.GET.sessao == 'expirada' %}
+                    <div class="form-error" role="alert">Sua sessão expirou por inatividade. Entre novamente para continuar.</div>
+                {% endif %}
+                {% if form.errors %}
+                    <div class="form-error" role="alert">E-mail ou senha inválidos.</div>
+                {% endif %}
 
-        <h1>Bem-vindo de volta.</h1>
+                <form method="post" class="qc-auth-form">
+                    {% csrf_token %}
 
-        <p>Entre para acessar sua conta.</p>
+                    <label for="id_username">E-mail</label>
+                    <input
+                        type="email"
+                        name="username"
+                        id="id_username"
+                        autocomplete="username"
+                        placeholder="seu@email.com"
+                        required
+                    >
 
-        {% if request.GET.sessao == 'encerrada' %}
-            <div class="form-error" role="alert">Sua sess&atilde;o foi encerrada. Pode ter ocorrido um novo login em outro dispositivo. Entre novamente para continuar.</div>
-        {% elif request.GET.sessao == 'expirada' %}
-            <div class="form-error" role="alert">Sua sess&atilde;o expirou por inatividade. Entre novamente para continuar.</div>
-        {% endif %}
-        {% if form.errors %}
-            <div class="form-error" role="alert">
-                E-mail ou senha inválidos.
+                    <label for="id_password">Senha</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        autocomplete="current-password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <button class="button full" type="submit">Entrar na {{ qc_brand.name }}</button>
+                </form>
+
+                <div class="qc-auth-links">
+                    <p><a href="{% url 'account_security:reset' %}">Esqueci minha senha</a></p>
+                    <p><a href="{% url 'account_security:resend' %}">Reenviar confirmação de e-mail</a></p>
+                    <p>Não possui conta? <a href="{% url 'students:signup' %}">Criar conta gratuita</a></p>
+                </div>
             </div>
-        {% endif %}
-
-        <form method="post">
-            {% csrf_token %}
-
-            <label for="id_username">E-mail</label>
-
-            <input
-                type="email"
-                name="username"
-                id="id_username"
-                autocomplete="username"
-                placeholder="seu@email.com"
-                required
-            >
-
-            <label for="id_password">Senha</label>
-
-            <input
-                type="password"
-                name="password"
-                id="id_password"
-                autocomplete="current-password"
-                placeholder="Digite sua senha"
-                required
-            >
-
-            <input type="hidden" name="next" value="{{ next }}">
-
-            <button class="button full" type="submit">
-                Entrar na {{ qc_brand.name }}
-            </button>
-
-        </form>
-        <p><a href="{% url 'account_security:reset' %}">Esqueci minha senha</a></p>
-        <p><a href="{% url 'account_security:resend' %}">Reenviar confirmação de e-mail</a></p>
-        <p>Não possui conta? <a href="{% url 'students:signup' %}">Criar conta gratuita</a></p>
-
+        </div>
     </div>
-
 </section>
-
 {% endblock %}

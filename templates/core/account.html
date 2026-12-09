@@ -2,8 +2,13 @@
 
 {% block title %}Minha conta | {{ qc_brand.name }}{% endblock %}
 
+{% block body_class %}qc-editorial-page qc-editorial-workbook qc-editorial-profile{% endblock %}
+{% block ambient_script %}{% endblock %}
 {% block content %}
 {% load static qcurso_student_card %}
+<div class="qc-page-shell qw-shell">
+<div class="qw-mast"><span>QCURSO / ÁREA DO ALUNO</span><span>IDENTIDADE E SEGURANÇA</span></div>
+<header class="qw-profile-hero"><div><span class="qc-mini-eyebrow">MEU PERFIL</span><h1>Olá, <em>{{ user.first_name|default:"estudante" }}</em>.</h1><p>Gerencie sua conta e sua identificação digital.</p></div><span class="qw-profile-mark" aria-hidden="true">03<span>/</span></span></header>
 <div class="qc-profile-layout">
 {% if user.is_authenticated and user.is_active and user.is_staff %}{% include 'core/admin_badge.html' %}{% else %}{% qcurso_student_card %}{% endif %}
 <div class="qc-profile-details">
@@ -13,13 +18,12 @@
 
     <span class="eyebrow">MINHA CONTA</span>
 
-    <h1>
-        Olá, {{ user.first_name|default:"estudante" }}!
-    </h1>
+    <h2>Minha conta.</h2>
 
     <div class="feature-card account-card">
 
         <h3>Dados da conta</h3>
+        <span class="qw-account-label">E-MAIL CADASTRADO</span>
 
         <p>{{ user.email }}</p>
         <a class="button secondary qc-profile-action" href="{% url 'account_security:change' %}"><svg class="qc-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="qc-profile-action-label">Alterar senha</span><svg class="qc-profile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -44,8 +48,9 @@
 
 </div>
 </div>
+</div>
 {% endblock %}
 {% block extra_head %}{{ block.super }}{% load static %}<link rel="stylesheet" href="{% static 'css/student-reflective-card.css' %}"><link rel="stylesheet" href="{% static 'css/account-profile-layout.css' %}">
-{% if user.is_authenticated and user.is_active and user.is_staff %}<link rel="stylesheet" href="{% static 'css/admin-badge.css' %}">{% endif %}{% endblock %}
+{% if user.is_authenticated and user.is_active and user.is_staff %}<link rel="stylesheet" href="{% static 'css/admin-badge.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-workbook.css' %}">{% endblock %}
 {% block extra_scripts %}{{ block.super }}{% load static %}<script defer src="{% static 'js/student-reflective-card.js' %}"></script>
 {% if user.is_authenticated and user.is_active and user.is_staff %}<script defer src="{% static 'js/admin-badge.js' %}"></script>{% endif %}{% endblock %}

@@ -1,0 +1,21 @@
+/* Etapa 09: security screens and compatibility templates only. */
+.qc-final-review .qc-review-security { max-width:1120px; margin-inline:auto; }
+.qc-final-review .qc-review-security .qc-auth-layout { min-height: min(540px, 75vh); }
+.qc-final-review .qc-review-security .qc-auth-card h1 { font-size:clamp(30px,3.5vw,50px); margin:0 0 18px; line-height:1.12; }
+.qc-final-review .qc-review-security .qc-auth-card { overflow-wrap:anywhere; }
+.qc-final-review .qc-review-security .qc-auth-card p { color:var(--muted); }
+.qc-final-review .qc-review-security .qc-auth-card a:not(.button) { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.qc-final-review .qc-review-security .qc-auth-form p { margin:0 0 14px; }
+.qc-final-review .qc-review-security .qc-auth-form input:not([type=hidden]) { width:100%; }
+.qc-final-review .qc-review-security .qc-auth-card .errorlist { color:var(--text); }
+.qc-final-review .qr-security-index { display:grid; margin-top:30px; }
+.qc-final-review .qr-security-index span { padding:12px 0; border-top:1px solid #ffffff66; font-size:11px; letter-spacing:.12em; font-weight:650; }
+.qc-final-review .qr-legacy-shell>.section:first-child { margin-top:0; }
+.qc-final-review .qr-legacy-shell .feature-card { border-radius:0; min-width:0; }
+.qc-final-review .qr-legacy-shell>.feature-card:first-child { border-top:4px solid var(--accent); padding:clamp(20px,4vw,52px); }
+.qc-final-review .qr-legacy-shell h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(24px,3vw,38px); line-height:1.1; overflow-wrap:anywhere; }
+.qc-final-review .qr-legacy-shell .qc-course-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+@media(max-width:900px){ .qc-final-review .qc-review-security .qc-auth-layout{min-height:0} .qc-final-review .qr-security-index{display:none} }
+@media(max-width:600px){ .qc-final-review .qc-review-security .qc-auth-card{padding:24px 18px} .qc-final-review .qr-legacy-shell .qc-list>.button{width:100%} }
+/* Form and notices must not move or fade on entry. */
+.qc-final-review .qc-review-security { animation:none!important; }

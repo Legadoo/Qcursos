@@ -1,1 +1,40 @@
-{% extends 'base.html' %}{% block title %}{{ enrollment.course.title }}{% endblock %}{% block content %}<section class="feature-card st-course-heading" style="--course-accent:{{ enrollment.course.accent }}"><span class="eyebrow">{{ enrollment.course.contest.name }} · MATRÍCULA ATIVA</span><h1>{{ enrollment.course.title }}</h1><p>{{ enrollment.course.role }} · Acesso até {{ enrollment.expires_at|date:'d/m/Y H:i' }}</p><progress max="100" value="{{ percent }}" aria-label="Progresso do curso"></progress><p>{{ done }} de {{ total }} assuntos concluídos · {{ percent }}%</p><div class="st-actions"><a class="button secondary" href="{% url 'courses:mine' %}">Meus cursos</a><a class="button secondary" href="{% url 'students:history' enrollment.course_id %}">Histórico de questões</a><a class="button secondary" href="{% url 'students:history' enrollment.course_id %}?erros=1">Caderno de erros</a></div></section><section class="section"><h2>Seu conteúdo programático</h2><div class="feature-card">{% for row in rows %}{% with link=row.link %}<article class="qc-list"><div><span class="eyebrow">{{ link.topic.subject }}{% if link.topic.parent %} / {{ link.topic.parent }}{% endif %}</span><h3>{{ link.topic.title }}</h3><p>{% if row.done %}✓ Concluído{% else %}Pendente{% endif %}</p></div><a class="button secondary" href="{% url 'courses:topic' enrollment.course_id link.topic_id %}">Estudar</a></article>{% endwith %}{% empty %}<p>Nenhum assunto disponível.</p>{% endfor %}</div>{% include 'courses/pagination.html' %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ enrollment.course.title }}{% endblock %}
+{% block body_class %}qc-editorial-page qc-student-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-student.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<div class="qc-page-shell qs-study">
+    <div class="qs-masthead"><a href="{% url 'courses:mine' %}">← MEUS CURSOS</a><span>QCURSO / CADERNO DE ESTUDOS</span></div>
+    <section class="qs-welcome qs-study-hero" aria-labelledby="qs-course-title" style="--course-accent:{{ enrollment.course.accent }}">
+        <div class="qs-welcome-copy">
+            <span class="qc-mini-eyebrow">{{ enrollment.course.contest.name }} · MATRÍCULA ATIVA</span>
+            <h1 id="qs-course-title">{{ enrollment.course.title }}</h1>
+            <p>{{ enrollment.course.role }} · Acesso até {{ enrollment.expires_at|date:'d/m/Y H:i' }}</p>
+            <a class="button" href="#qs-syllabus">Ver conteúdo programático <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="qs-index qs-progress-panel">
+            <span class="qs-index-label">SEU PROGRESSO / PREPARATÓRIO</span>
+            <strong class="qs-progress-number">{{ percent }}<small>%</small></strong>
+            <progress max="100" value="{{ percent }}" aria-label="Progresso do curso"></progress>
+            <p>{{ done }} de {{ total }} assuntos concluídos</p>
+            <a href="{% url 'students:history' enrollment.course_id %}"><small>01</small><span>Histórico de questões</span><span aria-hidden="true">↗</span></a>
+            <a href="{% url 'students:history' enrollment.course_id %}?erros=1"><small>02</small><span>Caderno de erros</span><span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+    <section class="qs-section" id="qs-syllabus" aria-labelledby="qs-syllabus-title">
+        <div class="qs-section-title"><span class="qc-mini-eyebrow">ÍNDICE / EDITAL</span><h2 id="qs-syllabus-title">Seu conteúdo programático.</h2><p>Estude os assuntos do seu preparatório e acompanhe o que já concluiu.</p></div>
+        <div class="qs-topic-list">
+            {% for row in rows %}{% with link=row.link %}
+            <article class="qs-topic-row">
+                <span class="qs-topic-index" aria-hidden="true">{{ forloop.counter|stringformat:'02d' }}</span>
+                <div class="qs-topic-copy"><span class="qc-mini-eyebrow">{{ link.topic.subject }}{% if link.topic.parent %} / {{ link.topic.parent }}{% endif %}</span><h3>{{ link.topic.title }}</h3><p class="qs-topic-status{% if row.done %} qs-topic-done{% endif %}">{% if row.done %}✓ Concluído{% else %}Pendente{% endif %}</p></div>
+                <a class="button secondary" href="{% url 'courses:topic' enrollment.course_id link.topic_id %}">Estudar <span aria-hidden="true">↗</span></a>
+            </article>
+            {% endwith %}{% empty %}<div class="empty-state"><p>Nenhum assunto disponível.</p></div>{% endfor %}
+        </div>
+        {% include 'courses/pagination.html' %}
+    </section>
+</div>
+{% endblock %}

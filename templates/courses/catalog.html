@@ -1,1 +1,37 @@
-{% extends 'base.html' %}{% block title %}Explorar concursos{% endblock %}{% block content %}<section class="section"><h1>Explore os preparatórios</h1><form method="get" class="qc-inline"><input name="q" value="{{ q }}" placeholder="Pesquisar concurso ou cargo" aria-label="Pesquisar"><button class="button secondary">Buscar</button></form>{% include 'courses/cards.html' with courses=page_obj %}{% include 'courses/pagination.html' %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Explorar concursos | {{ qc_brand.name }}{% endblock %}
+{% block body_class %}qc-editorial-page{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<section class="qc-page-shell qc-catalog-page">
+    <section class="qc-catalog-hero">
+        <div class="qc-catalog-hero-copy">
+            <span class="qc-mini-eyebrow">CURADORIA DE PREPARATÓRIOS</span>
+            <h1>Explore concursos e encontre o preparatório certo.</h1>
+            <p>Pesquise por concurso, cargo ou área de estudo e navegue por uma vitrine editorial mais clara e objetiva.</p>
+        </div>
+        <div class="qc-catalog-search-card">
+            <form method="get" class="qc-inline qc-searchbar" role="search">
+                <label class="sr-only" for="qc-search">Pesquisar concurso ou cargo</label>
+                <input id="qc-search" name="q" value="{{ q }}" placeholder="Pesquisar concurso ou cargo" aria-label="Pesquisar concurso ou cargo">
+                <button class="button secondary" type="submit">Buscar</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="qc-catalog-results section" aria-labelledby="qc-results-title">
+        <div class="qc-section-headline">
+            <div>
+                <span class="qc-mini-eyebrow">VITRINE</span>
+                <h2 id="qc-results-title">Preparatórios disponíveis</h2>
+                <p class="qc-section-summary">Todos os cursos publicados aparecem aqui. Use a busca para filtrar por concurso ou função.</p>
+            </div>
+        </div>
+
+        {% include 'courses/cards.html' with courses=page_obj %}
+        {% include 'courses/pagination.html' %}
+    </section>
+</section>
+{% endblock %}

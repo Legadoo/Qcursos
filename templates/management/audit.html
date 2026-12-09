@@ -1,7 +1,7 @@
 {% extends 'management/base.html' %}
 {% block title %}Auditoria{% endblock %}
 {% block content %}
-<section style="max-width:1280px;margin:auto;min-width:0">
+<section class="mg-audit" style="max-width:1280px;margin:auto;min-width:0">
   <p class="eyebrow">SEGURANÇA</p><h1>Auditoria</h1>
   <p>Eventos administrativos, autenticação e alterações de registros. O status HTTP não comprova, sozinho, uma alteração de negócio.</p>
   <form method="post" action="{% url 'management:audit_lookup' %}" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0">
@@ -20,7 +20,7 @@
   </form>
   <div style="display:grid;gap:12px">
   {% for row in page_obj %}
-    <article style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-wrap:anywhere">
+    <article class="mg-audit-event" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-wrap:anywhere">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>{{ row.event }}</strong><span>{{ row.created_at|date:'d/m/Y H:i:s' }}</span></div>
       <p>Responsável: {% if row.actor_id %}Conta #{{ row.actor_id }}{% if row.actor_email %} · {{ row.actor_email }}{% endif %}{% else %}Sistema / não autenticado{% endif %}{% if row.http_status %} · HTTP {{ row.http_status }}{% endif %}</p>
       {% if row.student_lookup_id %}<p>Aluno / conta afetada: #{{ row.student_lookup_id }}{% if row.student_email %} · {{ row.student_email }}{% else %} · E-mail indisponível{% endif %}</p>{% endif %}

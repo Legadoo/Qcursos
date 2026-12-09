@@ -1,285 +1,10 @@
-
 {% extends 'base.html' %}
-
+{% load static %}
+{% block body_class %}qc-editorial-page qc-payment-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-payment.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
 {% block title %}Finalizar compra | QCurso{% endblock %}
-
-{% block extra_head %}
-<style>
-
-.qcp-checkout {
-    max-width: 1180px;
-    margin: 12px auto 40px;
-    min-width: 0;
-}
-
-.qcp-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
-.qcp-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    min-height: 44px;
-}
-
-.qcp-back:hover {
-    color: var(--text);
-}
-
-.qcp-secure {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #16803d;
-}
-
-.qcp-checkout svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-}
-
-.qcp-heading {
-    font-size: clamp(28px, 4vw, 42px);
-    letter-spacing: -1px;
-    line-height: 1.2;
-    margin-bottom: 8px;
-}
-
-.qcp-description {
-    color: var(--muted);
-    margin-bottom: 28px;
-}
-
-.qcp-grid {
-    display: grid;
-    grid-template-columns:
-        minmax(0, 1.15fr)
-        minmax(0, .85fr);
-    align-items: start;
-    gap: 24px;
-}
-
-.qcp-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
-    min-width: 0;
-}
-
-.qcp-banner {
-    min-height: 170px;
-    border-radius: 13px;
-    padding: 25px;
-    background: linear-gradient(
-        125deg,
-        #23191f,
-        #54232f,
-        #1a1b20
-    );
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    overflow-wrap: anywhere;
-}
-
-.qcp-banner svg {
-    width: 36px;
-    height: 36px;
-    color: #ffffff;
-}
-
-.qcp-banner small {
-    color: #ffb5ba;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.qcp-banner h2 {
-    font-size: clamp(23px, 3vw, 32px);
-    line-height: 1.15;
-    color: #ffffff;
-    margin: 0;
-}
-
-.qcp-banner p {
-    margin: 0;
-    color: #e4d7dc;
-}
-
-.qcp-subheading {
-    font-size: 19px;
-    margin: 26px 0 16px;
-}
-
-.qcp-benefits {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 14px;
-}
-
-.qcp-benefits li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text);
-}
-
-.qcp-benefits svg {
-    color: #16803d;
-    margin-top: 1px;
-}
-
-.qcp-summary h2 {
-    font-size: 21px;
-    margin-bottom: 18px;
-}
-
-.qcp-summary-label {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0 0 8px;
-}
-
-.qcp-divider {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 20px 0;
-}
-
-.qcp-price {
-    color: var(--text);
-    font-weight: 800;
-    font-size: clamp(32px, 4vw, 44px);
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-    margin: 0 0 18px;
-}
-
-.qcp-test {
-    color: #92400e;
-    background: rgba(245, 158, 11, .12);
-    border: 1px solid rgba(245, 158, 11, .25);
-    border-radius: 9px;
-    padding: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 18px;
-}
-
-.qcp-error {
-    color: #b91c1c;
-    background: rgba(220, 38, 38, .08);
-    border: 1px solid rgba(220, 38, 38, .24);
-    border-radius: 9px;
-    padding: 12px;
-    margin-bottom: 18px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.qcp-actions {
-    display: grid;
-    gap: 12px;
-}
-
-.qcp-actions form {
-    margin: 0;
-}
-
-.qcp-actions .button {
-    display: flex;
-    width: 100%;
-    min-height: 50px;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.qcp-actions button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-.qcp-provider {
-    color: var(--muted);
-    font-size: 13px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    line-height: 1.6;
-}
-
-:root[data-theme="dark"] .qcp-test {
-    color: #fcd34d;
-}
-
-:root[data-theme="dark"] .qcp-error {
-    color: #fca5a5;
-}
-
-:root[data-theme="dark"] .qcp-secure,
-:root[data-theme="dark"] .qcp-benefits svg {
-    color: #4ade80;
-}
-
-@media (max-width: 800px) {
-    .qcp-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-}
-
-@media (max-width: 480px) {
-    .qcp-checkout {
-        margin-top: 0;
-    }
-
-    .qcp-card {
-        padding: 17px;
-        border-radius: 14px;
-    }
-
-    .qcp-banner {
-        padding: 20px;
-        min-height: 150px;
-    }
-
-    .qcp-top {
-        gap: 8px;
-        margin-bottom: 20px;
-    }
-}
-
-</style>
-{% endblock %}
-
 {% block content %}
-
 <section class="qcp-checkout">
 
     <div class="qcp-top">
@@ -308,15 +33,15 @@
 
     </div>
 
-    <h1 class="qcp-heading">Finalizar compra</h1>
+    <div class="qcp-intro"><span class="qc-mini-eyebrow">MATRÍCULA / FINALIZAR PEDIDO</span><h1 class="qcp-heading">Seu próximo passo.</h1>
 
     <p class="qcp-description">
         Confira os dados do seu preparatório antes de continuar.
-    </p>
+    </p></div>
 
     <div class="qcp-grid">
 
-        <article class="qcp-card">
+        <article class="qcp-card qcp-product"><div class="qcp-folio"><span>01 / PREPARATÓRIO</span><span>QCURSO</span></div>
 
             <div class="qcp-banner">
 
@@ -391,7 +116,7 @@
 
         <aside class="qcp-card qcp-summary">
 
-            <h2>Resumo do pedido</h2>
+            <div class="qcp-folio"><span>02 / PAGAMENTO</span><span>BRL</span></div><h2>Resumo do pedido</h2>
 
             {% if existing %}
                 <p class="qcp-summary-label">

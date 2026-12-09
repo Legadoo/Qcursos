@@ -1,1 +1,41 @@
-{% extends 'base.html' %}{% block title %}Criar conta | QCurso{% endblock %}{% block content %}<section class="auth-container"><div class="auth-card"><h1>Crie sua conta gratuita</h1><p>Informe seu nome e e-mail. Você definirá sua senha após confirmar o endereço.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button full">Enviar confirmação</button></form><p>Já possui conta? <a href="{% url 'login' %}">Entrar</a></p></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Criar conta | {{ qc_brand.name }}{% endblock %}
+{% block body_class %}qc-editorial-page{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<section class="qc-page-shell qc-auth-page">
+    <div class="qc-auth-layout qc-auth-layout--signup">
+        <aside class="qc-auth-aside">
+            <span class="qc-mini-eyebrow">NOVO ACESSO</span>
+            <p class="qc-display">Crie sua conta e comece com estrutura.</p>
+            <p class="qc-auth-copy">Cadastre-se gratuitamente e receba a confirmação por e-mail para definir sua senha e iniciar sua jornada.</p>
+            <div class="qc-auth-note">
+                <strong>Fluxo de acesso</strong>
+                <p>1. Informe seu nome e e-mail.<br>2. Confirme o endereço.<br>3. Defina sua senha.<br>4. Acesse a plataforma.</p>
+            </div>
+        </aside>
+
+        <div class="qc-auth-panel">
+            <div class="auth-card qc-auth-card qc-auth-panel-inner">
+                <div class="qc-auth-heading">
+                    <span class="qc-mini-eyebrow">CRIAR CONTA</span>
+                    <h1>Cadastro gratuito</h1>
+                    <p>Informe seus dados para receber o e-mail de ativação.</p>
+                </div>
+
+                <form method="post" class="qc-auth-form qc-auth-form--django">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="button full" type="submit">Enviar confirmação</button>
+                </form>
+
+                <div class="qc-auth-links">
+                    <p>Já possui conta? <a href="{% url 'login' %}">Entrar</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

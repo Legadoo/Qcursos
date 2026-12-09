@@ -1,1 +1,18 @@
-{% extends 'base.html' %}{% block title %}{{ video.title }}{% endblock %}{% block content %}<section class="feature-card"><span class="eyebrow">{{ enrollment.course.title }} / {{ topic.title }}</span><h1>{{ video.title }}</h1>{% if embed %}<div class="st-player"><iframe src="{{ embed }}" title="{{ video.title }}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{% else %}<p>Esta videoaula utiliza um serviço externo.</p>{% endif %}<div class="st-actions"><a class="button secondary" href="{% url 'courses:video' enrollment.course_id topic.pk video.pk %}" target="_blank" rel="noopener noreferrer">Abrir vídeo no serviço de origem</a><a class="button secondary" href="{% url 'courses:topic' enrollment.course_id topic.pk %}">Voltar ao assunto</a></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ video.title }}{% endblock %}
+{% block body_class %}qc-editorial-page qc-lesson-editorial{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/qc-editorial-next.css' %}"><link rel="stylesheet" href="{% static 'css/qc-editorial-lesson.css' %}">{% endblock %}
+{% block ambient_script %}{% endblock %}
+{% block content %}
+<div class="qc-page-shell ql-workspace ql-watch">
+  <div class="ql-masthead"><a href="{% url 'courses:topic' enrollment.course_id topic.pk %}">← Voltar ao assunto</a><span>CADERNO DE ESTUDOS / VIDEOAULA</span></div>
+  <section class="ql-watch-heading"><span class="qc-mini-eyebrow">{{ enrollment.course.title }} / {{ topic.title }}</span><h1>{{ video.title }}</h1></section>
+  <section class="ql-theatre" aria-label="Videoaula">
+    <div class="ql-theatre-bar"><span>QCURSO / SALA DE AULA</span><span>● VIDEOAULA</span></div>
+    {% if embed %}<div class="st-player"><iframe src="{{ embed }}" title="{{ video.title }}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{% else %}<div class="ql-external"><p>Esta videoaula utiliza um serviço externo.</p></div>{% endif %}
+    <div class="ql-theatre-footer"><span>Use os controles do player para assistir em tela cheia, quando disponíveis.</span><a class="button secondary" href="{% url 'courses:video' enrollment.course_id topic.pk video.pk %}" target="_blank" rel="noopener noreferrer">Abrir vídeo no serviço de origem ↗</a></div>
+  </section>
+  <div class="ql-return"><span>Continue sua jornada de estudo.</span><a class="button secondary" href="{% url 'courses:topic' enrollment.course_id topic.pk %}">Voltar ao assunto →</a></div>
+</div>
+{% endblock %}

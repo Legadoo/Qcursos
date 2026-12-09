@@ -1,0 +1,72 @@
+/* QCurso Editorial 05 / study materials. Scoped to three student templates. */
+.qc-lesson-editorial .main-content{padding:clamp(18px,3.2vw,48px)}
+.qc-lesson-editorial .navigation a{border-radius:3px}
+.qc-lesson-editorial .navigation a[aria-current]{box-shadow:inset 3px 0 var(--accent)}
+.ql-workspace{min-width:0;overflow-wrap:anywhere}
+.ql-masthead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:0 0 14px;border-bottom:1px solid var(--border);margin-bottom:24px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ql-masthead a:hover{text-decoration:underline;text-underline-offset:4px}
+.ql-topic-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);border:1px solid var(--border)}
+.ql-paper{padding:clamp(24px,4vw,56px);background:var(--ed-paper);color:var(--ed-ink);min-width:0}
+.qc-lesson-editorial .ql-paper .qc-mini-eyebrow{color:var(--ed-blue)}
+.qc-lesson-editorial .ql-paper h1,.qc-lesson-editorial .ql-watch-heading h1,.qc-lesson-editorial .ql-reader-heading h1{font-size:clamp(32px,4.4vw,65px);line-height:1.07;margin:0 0 16px}
+.ql-description{max-width:70ch;color:#46556a;line-height:1.75}
+.ql-status-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:clamp(24px,3vw,44px);background:var(--ed-blue);color:var(--ed-paper);min-width:0}
+.ql-label{font-size:11px;font-weight:700;letter-spacing:.1em;display:block;color:var(--muted)}
+.ql-status-panel .ql-label{color:var(--ed-paper);border-bottom:1px solid #ffffff66;padding-bottom:14px;width:100%}
+.ql-status-symbol{display:grid;place-items:center;width:62px;height:62px;background:var(--ed-amber);color:var(--ed-ink);font-size:35px;line-height:1}
+.ql-status-panel strong{font-family:Georgia,serif;font-size:clamp(24px,3vw,38px);font-weight:400;line-height:1.08}
+.ql-status-panel form{max-width:100%}
+.qc-lesson-editorial .ql-status-panel .button{background:var(--ed-paper);color:var(--ed-ink);border:1px solid var(--ed-paper);white-space:normal;text-align:center}
+.qc-lesson-editorial .ql-status-panel .button:hover{background:var(--ed-amber);border-color:var(--ed-amber)}
+.ql-status-panel :focus-visible{outline-color:var(--ed-amber)}
+.ql-index{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--border);padding:12px 0}
+.ql-index a{display:inline-flex;gap:10px;align-items:center;padding:8px 0;font-size:14px;font-weight:650}
+.ql-index a small{color:var(--accent);font:12px monospace}
+.ql-index a:hover{text-decoration:underline;text-underline-offset:4px}
+.ql-section{margin-top:clamp(36px,5vw,68px);scroll-margin-top:16px}
+.ql-section-heading .qc-mini-eyebrow{margin-bottom:8px}
+.ql-section-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,3.5vw,49px);letter-spacing:-.045em;line-height:1.1;margin:0 0 20px}
+.ql-list{border-top:1px solid var(--border)}
+.ql-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;border-bottom:1px solid var(--border);padding:20px 0;transition:background-color .18s ease}
+.ql-row:hover{background:var(--surface)}
+.ql-row-number{font:14px monospace;color:var(--accent);align-self:start;padding:5px 0}
+.ql-row h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:6px 0 0}
+.ql-exercise{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:var(--ed-paper);color:var(--ed-ink);border-left:5px solid var(--ed-blue);padding:clamp(20px,3vw,36px)}
+.ql-exercise strong{font:400 clamp(38px,5vw,66px)/1 Georgia,serif;color:var(--ed-blue)}
+.ql-exercise p{margin:8px 0 0;max-width:48ch}
+.qc-lesson-editorial .ql-exercise .button{background:var(--ed-blue);color:white}
+.ql-watch-heading{padding:12px 0 20px}
+.ql-theatre{background:#10192c;color:#f4f0e6;border:1px solid var(--border);min-width:0}
+.ql-theatre-bar,.ql-theatre-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px clamp(14px,2vw,24px)}
+.ql-theatre-bar{font:650 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;border-bottom:1px solid #ffffff30}
+.ql-theatre-bar span:last-child{color:#f0b95c}
+.qc-lesson-editorial .ql-theatre .st-player{border-radius:0;max-width:100%;background:#000}
+.ql-external{padding:36px 20px;text-align:center}
+.ql-external p{margin:0}
+.ql-theatre-footer{border-top:1px solid #ffffff30;color:#c0c9d7;font-size:13px}
+.qc-lesson-editorial .ql-theatre-footer .button.secondary{color:#f4f0e6;border-color:#71829c;white-space:normal;text-align:center}
+.qc-lesson-editorial .ql-theatre-footer .button.secondary:hover{background:#253a60}
+.ql-return{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:14px}
+.qc-lesson-editorial .ql-reader{max-width:1100px;margin:0 auto;min-width:0;padding:0}
+.ql-reader-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:0 0 18px}
+.ql-reader-heading>div:first-child{flex:1 1 260px;min-width:0}
+.ql-folio{border-left:3px solid var(--ed-blue);padding:8px 0 8px 16px;min-width:110px;font-variant-numeric:tabular-nums}
+.ql-folio span{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}
+.ql-folio strong{font:400 40px/1.1 Georgia,serif}
+.ql-folio small{font-size:18px;color:var(--muted)}
+.qc-lesson-editorial .ql-reader-controls{background:var(--surface);border:1px solid var(--border);padding:12px;margin:0;gap:10px}
+.qc-lesson-editorial .ql-reader-jump input{border-radius:3px;font-variant-numeric:tabular-nums}
+.qc-lesson-editorial .ql-reader-controls .button:disabled{opacity:.45;cursor:not-allowed}
+.ql-reading-progress{appearance:none;display:block;width:100%;height:5px;border:0;border-radius:0;background:var(--surface-raised);accent-color:var(--accent);margin:0 0 18px}
+.ql-reading-progress::-webkit-progress-bar{background:var(--surface-raised)}
+.ql-reading-progress::-webkit-progress-value{background:var(--accent)}
+.ql-reading-progress::-moz-progress-bar{background:var(--accent)}
+.qc-lesson-editorial .ql-reader .qc-reader-paper{border-radius:0;padding:clamp(4px,2vw,24px);background:#bcbdbb;user-select:none;-webkit-user-select:none}
+.qc-lesson-editorial .ql-reader .qc-reader-paper img{border-radius:0;max-width:850px;width:100%;height:auto;display:block;margin:auto;background:white;-webkit-user-drag:none}
+.ql-reader-note{display:flex;align-items:center;gap:12px;padding:14px 0;color:var(--muted);font-size:13px}
+.ql-reader-note p{margin:0}
+@media(max-width:900px){.ql-topic-hero{grid-template-columns:1fr}.ql-status-panel{gap:12px}.ql-status-symbol{width:48px;height:48px;font-size:28px}}
+@media(max-width:600px){.qc-lesson-editorial .main-content{padding:16px 12px 24px}.ql-masthead{font-size:10px}.ql-row{grid-template-columns:30px minmax(0,1fr);gap:10px}.ql-row>.button{grid-column:2;justify-self:stretch}.ql-exercise form,.ql-exercise .button,.ql-return .button,.ql-theatre-footer .button{width:100%}.ql-theatre-footer .button{min-width:0}.ql-folio strong{font-size:30px}.ql-reader-heading{gap:8px}.qc-lesson-editorial .ql-reader .qc-reader-paper{padding:2px}.qc-lesson-editorial .ql-reader-controls{padding:8px}.qc-lesson-editorial .ql-reader-controls .button{gap:4px}.qc-lesson-editorial .ql-reader-jump input{width:72px}}
+@media(max-height:500px) and (orientation:landscape){.qc-lesson-editorial .ql-theatre .st-player{max-width:min(100%,calc((100vh - 70px)*1.7778))}}
+@media(prefers-reduced-motion:reduce){.qc-lesson-editorial .ql-row{transition:none}.qc-lesson-editorial *{scroll-behavior:auto!important}}
+@media print{.qc-lesson-editorial .ql-reader-page .qc-reader-paper,.qc-lesson-editorial .ql-reader-page .qc-reader-controls,.qc-lesson-editorial .ql-reader-page .ql-reading-progress{display:none!important}}

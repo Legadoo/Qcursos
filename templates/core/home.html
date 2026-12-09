@@ -1,36 +1,31 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ qc_brand.name }} | Preparação para concursos{% endblock %}
+{% block body_class %}qc-motion-home{% endblock %}
+{% block ambient_script %}{% endblock %}
 {% block content %}
-<section class="hero qc-hero" aria-labelledby="hero-title">
-    <div class="hero-content">
-        <span class="eyebrow">PREPARAÇÃO PARA CONCURSOS</span>
-        <h1 id="hero-title">{% if qc_brand.headline == "Seu futuro começa com preparação." %}Seu futuro começa<br><span>com preparação.</span>{% else %}{{ qc_brand.headline }}{% endif %}</h1>
-        <p>{{ qc_brand.tagline }}</p>
-        <a href="#catalogo" class="button">Explorar concursos <span aria-hidden="true">→</span></a>
+<section class="qm-hero" aria-labelledby="hero-title">
+  <div class="qm-hero-top"><span>PREPARAÇÃO PARA CONCURSOS PÚBLICOS</span><span class="qm-edition">Q / 001</span></div>
+  <div class="qm-hero-main">
+    <div class="qm-hero-copy">
+      <h1 id="hero-title">{% if qc_brand.headline == "Seu futuro começa com preparação." %}Seu futuro<br>começa com <em>preparação.</em>{% else %}{{ qc_brand.headline }}{% endif %}</h1>
+      <div class="qm-hero-actions"><p>{{ qc_brand.tagline }}</p><a href="#catalogo" class="button qm-cta">Explorar concursos <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 320 260" fill="none">
-            <circle cx="160" cy="130" r="110" stroke="currentColor" opacity=".12"/>
-            <circle cx="160" cy="130" r="88" stroke="currentColor" opacity=".2" stroke-dasharray="4 8"/>
-            <rect x="80" y="53" width="160" height="154" rx="18" stroke="currentColor" opacity=".28"/>
-            <path d="M105 111l55-29 55 29-55 29-55-29Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M123 121v31c22 16 52 16 74 0v-31m18-10v45" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-            <path d="m198 181 10 10 21-24" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+    <div class="qm-hero-art" aria-hidden="true">
+      <span class="qm-art-index">CADERNO DE ESTUDOS <span>01—03</span></span>
+      <div class="qm-paper qm-paper-back"><span>REVISÃO</span></div>
+      <div class="qm-paper qm-paper-middle"><span>QUESTÕES</span></div>
+      <div class="qm-paper qm-paper-front"><div class="qm-paper-head"><span>Q / ESTUDO</span><span>01</span></div><div class="qm-paper-title">Um passo<br>de cada<br><i>vez.</i></div><div class="qm-paper-lines"><i></i><i></i><i></i></div><div class="qm-paper-foot"><span>APRENDER / PRATICAR</span><span>↗</span></div></div>
+      <span class="qm-art-bottom">ESTUDE COM DIREÇÃO. <span>✳</span></span>
     </div>
+  </div>
+  <div class="qm-hero-bottom"><a href="#qm-method">Conheça o método <span aria-hidden="true">↓</span></a><span>VIDEOAULAS / QUESTÕES / MATERIAIS</span></div>
 </section>
-<section class="section qc-home-method" aria-labelledby="method-title">
-    <div class="section-heading"><div><span class="eyebrow">NOSSO MÉTODO</span><h2 id="method-title">Uma preparação completa</h2></div></div>
-    <div class="feature-grid" data-qc-home-reveal>
-        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="feature-number">01 / APRENDA</span><h3>Videoaulas</h3><p>Aprenda os assuntos específicos do seu edital.</p></article>
-        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 8 1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3m-8 4h8"/></svg></span><span class="feature-number">02 / PRATIQUE</span><h3>Questões</h3><p>Pratique e compreenda cada resposta.</p></article>
-        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><span class="feature-number">03 / REVISE</span><h3>Materiais</h3><p>Estude com materiais direcionados.</p></article>
-    </div>
-</section>
+<div class="qm-intro" hidden aria-hidden="true"><div class="qm-intro-brand"><img src="{% if qc_brand.has_logo %}{% url 'management:logo' %}{% else %}{% static 'images/qcurso-mark.svg' %}{% endif %}" width="64" height="64" alt=""><span>{{ qc_brand.name }}</span></div><span class="qm-intro-caption">PREPARAÇÃO PARA CONCURSOS</span></div>
 <section class="section qc-home-recent" id="catalogo" aria-labelledby="catalog-title">
-    <div class="section-heading"><div><span class="eyebrow">ESCOLHA SEU OBJETIVO</span><h2 id="catalog-title">Explore os concursos</h2><p class="qc-recent-description">Conheça os preparatórios adicionados mais recentemente. Explore todos os cursos no catálogo completo.</p></div></div>
+    <div class="section-heading"><div><span class="eyebrow">02 / ESCOLHA SEU OBJETIVO</span><h2 id="catalog-title">Encontre seu próximo desafio.</h2><p class="qc-recent-description">Conheça os preparatórios adicionados mais recentemente. Explore todos os cursos no catálogo completo.</p></div></div>
     <div class="qc-scroll-catalog" data-qc-scroll-catalog>
+  <div class="qm-slide-controls" hidden><span data-qm-slide-status aria-live="polite"></span><div><button type="button" data-qm-prev aria-label="Preparatório anterior">←</button><button type="button" data-qm-next aria-label="Próximo preparatório">→</button></div></div>
   <div class="qc-stack-toolbar" hidden>
     <p data-qc-stack-hint>Role a página para explorar os preparatórios.</p>
     <button class="button secondary qc-stack-toggle" type="button" aria-pressed="false">Exibir em pilha</button>
@@ -39,15 +34,23 @@
 </div>
     <div class="qc-recent-all"><a class="button secondary" href="{% url 'courses:catalog' %}">Ver todos os preparatórios</a></div>
 </section>
+<section class="section qc-home-method" id="qm-method" aria-labelledby="method-title">
+    <div class="section-heading"><div><span class="eyebrow">03 / NOSSO MÉTODO</span><h2 id="method-title">Estudar é uma jornada.</h2></div></div>
+    <div class="feature-grid" data-qc-home-reveal>
+        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="feature-number">01 / APRENDA</span><h3>Videoaulas</h3><p>Aprenda os assuntos específicos do seu edital.</p></article>
+        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 8 1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3m-8 4h8"/></svg></span><span class="feature-number">02 / PRATIQUE</span><h3>Questões</h3><p>Pratique e compreenda cada resposta.</p></article>
+        <article class="feature-card"><span class="qc-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><span class="feature-number">03 / REVISE</span><h3>Materiais</h3><p>Estude com materiais direcionados.</p></article>
+    </div>
+</section>
 <section class="section qc-home-account" aria-labelledby="qc-account-title">
     <div class="qc-account-panel" data-qc-home-reveal>
         <div>
             {% if user.is_authenticated %}
-            <span class="eyebrow">CONTINUE SUA PREPARAÇÃO</span>
+            <span class="eyebrow">04 / CONTINUE SUA PREPARAÇÃO</span>
             <h2 id="qc-account-title">Seus próximos passos</h2>
             <p>Acesse seus preparatórios e continue seus estudos.</p>
             {% else %}
-            <span class="eyebrow">COMECE AGORA</span>
+            <span class="eyebrow">04 / COMECE AGORA</span>
             <h2 id="qc-account-title">Crie uma conta</h2>
             <p>Escolha seu próximo objetivo e comece a se preparar com a QCurso.</p>
             {% endif %}
@@ -58,4 +61,4 @@
 {% endblock %}
 
 {% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/catalog-scrollstack.css' %}"><link rel="stylesheet" href="{% static 'css/home-content.css' %}">{% endblock %}
-{% block extra_scripts %}{{ block.super }}<script defer src="{% static 'js/catalog-scrollstack.js' %}"></script><script defer src="{% static 'js/home-content.js' %}"></script>{% endblock %}
+{% block extra_scripts %}{{ block.super }}<script defer src="{% static 'js/catalog-scrollstack.js' %}"></script><script defer src="{% static 'js/qc-motion-home.js' %}"></script>{% endblock %}
